@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:7c173f95a3c52e9e5b8ad4d6ce1df15a5d1630ef3d47b0b79adf5ac36d4fdf33
+> - **Source revision:** sha256:fb7028a4cb61d651ad354ca0e17d93fe9b6092d54566d7c524631076fd644d19
 <!-- /i18n:meta -->
 
 # Roadmap e status
@@ -19,9 +19,9 @@ propósito, com o trabalho preservado) e `static-verified` (implementado e
 aprovado nas verificações estáticas e de árvore, mas ainda não compilado nem
 testado em um navegador em execução; nunca equivale a `done`).
 
-Última atualização: 2026-11-26
+Última atualização: 2026-11-28
 
-## Fase atual: 3a encerrada por verificação estática (2026-11-26). A Fase 3b — Branding aguarda autorização explícita do mantenedor.
+## Fase atual: 3b — Branding, em andamento (autorizada pelo mantenedor em 2026-11-27).
 
 ## Regras de trabalho
 
@@ -162,20 +162,23 @@ estáticas, o arquivo de prefs do branding, código) não são detectados, e o
 inventário de identidade só cobre linhas de texto que contêm "librewolf"
 (`remilia/README.md`, "What the checks cover").
 
-## Fase 3b — Branding `todo`
+## Fase 3b — Branding `in progress`
 
 Categoria: apenas branding. Nenhuma mudança de privacidade ou segurança nesta fase.
-Não iniciada: aguarda autorização explícita do mantenedor.
+Autorizada pelo mantenedor em 2026-11-27. Seus itens ficam no máximo
+`static-verified` até que a Fase 5 os confira em um navegador em execução.
 
-- [ ] Nome Remilia: nome do aplicativo, remoting name, identidade dos executáveis, diretório de perfil (veja os pontos de contato em UPSTREAM.md). O diretório interno `lw/`, o nome `librewolf.cfg` e o namespace de prefs `librewolf.*` ficam, para que segurança e privacidade nunca dependam do branding (`remilia/README.md`).
-- [ ] Conceito do logo: par simétrico de asas de morcego em volta de um losango escarlate. SVG mestre, testado em 16/32/64/128/256 px.
-- [ ] Variantes: colorida, monocromática, para fundo claro, para fundo escuro, transparente.
-- [ ] Geração de `.ico` para Windows; bitmaps do instalador.
-- [ ] Diretório de branding substituindo `--with-branding`.
+- [x] `static-verified` Nome Remilia: executável `remilia.exe` (`--with-app-name=remilia`), nome exibido e remoting name `Remilia`, diretório de branding `browser/branding/remilia`, manifesto do executável, recurso de versão (`module.ver`), pasta de extensões por usuário no Windows `%APPDATA%\Remilia\Extensions`. A pasta de perfil `%APPDATA%\Remilia` decorre do nome. O diretório interno `lw/`, o nome `librewolf.cfg` e o namespace de prefs `librewolf.*` ficam, para que segurança e privacidade nunca dependam do branding (`remilia/README.md`). O ID de distribuição fica `net.librewolf` até B1.
+- [x] `static-verified` Os overrides do usuário são lidos de `%USERPROFILE%\.remilia\`, não da pasta do LibreWolf (categoria segurança, SECURITY.md S5).
+- [x] `static-verified` Logo: o mascote da Remilia. Seu SVG é o mestre de todas as imagens de branding (`content/about-logo.svg` no diretório de branding).
+- [x] `static-verified` Diretório de branding `browser/branding/remilia/`: strings da marca, ícones do Windows (`.ico`, 16–256 px), blocos do menu Iniciar, logos das páginas "sobre", assets MSIX e bitmaps do instalador, todos gerados a partir do mestre por `scripts/branding_images.py`. Os arquivos exclusivos do macOS ficam de fora.
+- [ ] Legibilidade do ícone em 16 e 32 px: o mascote é largo e perde detalhes nesses tamanhos; pode ser necessária uma variante simplificada para tamanhos pequenos.
+- [ ] Variantes: monocromática, para fundo claro, para fundo escuro.
 - [ ] Tema do navegador com a paleta do briefing (CSS do Firefox, sem framework).
 - [ ] Página inicial (local, sem conteúdo remoto, todos os elementos opcionais).
-- [ ] Pendente da 3a: listar os padrões em `browser/branding/librewolf/pref/firefox-branding.js` e as strings de identidade que o inventário não enxerga (strings "Firefox" restantes, assets binários); conferir cada pref de branding contra eles.
-- [ ] Portão (V0 + V1): branding sozinho e com as outras categorias; resultados registrados. As verificações em tempo de execução aguardam a Fase 5.
+- [ ] Identidade do LibreWolf fora do diretório de branding: janela "Sobre" e `about:librewolf`, painel de configurações, strings fixas no código, overlays `lw/l10n`, logo das ferramentas de desenvolvedor e as strings "Firefox" restantes (pontos de contato do UPSTREAM.md).
+- [x] Pendente da 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vazio no LibreWolf e continua vazio no diretório de branding da Remilia, então nenhum padrão de pref de branding fica escondido ali.
+- [x] Portão (V0 + V1) para os itens marcados acima: o V0 passa; o V1 de 2026-11-28 passou em 43 de 43 checagens, com as categorias segurança e branding cada uma sozinha e juntas, e todos os patches revertidos com fuzz zero. Os itens restantes repetem o portão. As verificações em tempo de execução aguardam a Fase 5.
 
 ## Fase 4a — Segurança `todo`
 
@@ -268,3 +271,4 @@ uma pessoa escreve os veredictos.
 | Uma build bem-sucedida não é um navegador funcionando; portão de validação antes de qualquer coisa ser chamada de funcional | ARCHITECTURE.md §11; Checklist de validação (este arquivo) | Aceita |
 | Adiar a primeira build completa até que branding, segurança e privacidade estejam integrados; níveis de validação V0–V3 | ARCHITECTURE.md §11; Estratégia de validação (este arquivo) | Aceita |
 | Decisões da Fase 3a: MPL-2.0, regras de montagem do AutoConfig, staging isolado, nomes internos `librewolf.*` mantidos, fixtures, monitor de recursos | `remilia/README.md`; CONTRIBUTING.md (licença); BUILD.md (monitor de recursos) | Aceita |
+| Decisões da Fase 3b: o nome Remilia, overrides do usuário em `.remilia`, o mascote como logo, imagens de branding geradas a partir de um mestre | UPSTREAM.md (pontos de contato); SECURITY.md S5 | Aceita |
