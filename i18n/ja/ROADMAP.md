@@ -7,7 +7,7 @@
 > - **Language:** ja
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:fb7028a4cb61d651ad354ca0e17d93fe9b6092d54566d7c524631076fd644d19
+> - **Source revision:** sha256:e90eedcadd81af713f12b67cc283af1f16c11266c7fb96bb009a7a0d8a420b0b
 <!-- /i18n:meta -->
 
 # ロードマップと進捗状況
@@ -164,7 +164,9 @@
 - [ ] バリエーション：モノクロ、明るい背景用、暗い背景用。
 - [ ] ブリーフのカラーパレットを使ったブラウザテーマ（Firefox の CSS、フレームワークなし）。
 - [ ] スタートページ（ローカルのみ、リモートコンテンツなし、すべての要素を任意で表示）。
-- [ ] ブランディングディレクトリ外に残る LibreWolf のアイデンティティ：「について」ダイアログと `about:librewolf`、設定パネル、コード内の固定文字列、`lw/l10n` のオーバーレイ、開発ツールのロゴ、残っている "Firefox" の文字列（UPSTREAM.md の変更箇所）。
+- [x] `static-verified` ブランディングディレクトリ外の LibreWolf という名前：en-US の文字列（設定画面、エラーページ）、「について」ダイアログ（LibreWolf と Firefox をクレジットするテキスト、B1 まではリポジトリへのリンク）、すべてのロケールの `lw/l10n` の翻訳、about:debugging のロゴ、`about:librewolf` に代わる `about:remilia`。名前のパッチは `scripts/branding_strings.py` が生成する。2026-11-28 の V1：43 件中 43 件のチェックに合格。
+- [ ] レビュー：`about:remilia` のテキスト（メンテナー）、エストニア語・バスク語・ポーランド語での名前の語形変化（ネイティブ話者）。
+- [ ] 製品名として残っている "Firefox" と "Mozilla" の文字列（既定のブックマークなど。UPSTREAM.md の変更箇所）。
 - [x] 3a からの持ち越し：`browser/branding/librewolf/pref/firefox-branding.js` は LibreWolf では空で、Remilia のブランディングディレクトリでも空のまま。そのため、ブランディングの pref の既定値がそこに隠れることはない。
 - [x] 上で完了とした項目のゲート（V0 + V1）：V0 は合格。2026-11-28 の V1 は 43 件中 43 件のチェックに合格（セキュリティとブランディングの各カテゴリー単独と組み合わせ、すべてのパッチを fuzz 0 で元に戻せることを確認）。残りの項目も同じゲートを通す。実行時のチェックはフェーズ 5 で行う。
 

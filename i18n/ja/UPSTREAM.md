@@ -7,7 +7,7 @@
 > - **Language:** ja
 > - **Original language:** English
 > - **Source:** [UPSTREAM.md](../../UPSTREAM.md)
-> - **Source revision:** sha256:45f70569e82571d72e8c7aaa9c55bab9bf49dbd92976f2ebc19cf2e81c49e620
+> - **Source revision:** sha256:ca7f14592f378c822c804e78ef0730830946db28f51940956bf8fd05c8954516
 <!-- /i18n:meta -->
 
 # アップストリームとの同期
@@ -108,10 +108,10 @@ Remilia は 2 つのプロジェクトのダウンストリームです。これ
 | 実行ファイルのマニフェスト | `browser/app/librewolf.exe.manifest` 6、9 行目 | ブランディング：`browser/app/remilia.exe.manifest`（内容は同じで、名前を Remilia に変更） | 3b、完了（`static-verified`） |
 | プロファイルとデータのディレクトリ名 | `toolkit/xre/nsXREDirProvider.cpp` 337、430、432、1010、1307、1317 行目（`profile-directory.patch`、`mozilla-dirs.patch`）；バックアップフォルダー `browser/components/backup/BackupService.sys.mjs` 661 行目 | ブランディング。プロファイルフォルダーはアプリ名から決まる。1307 行目：Windows のユーザーごとの拡張機能フォルダーは `%APPDATA%\Remilia\Extensions`。1010 行目は macOS のみ | 3b、1307 行目は完了（`static-verified`） |
 | ユーザー上書きファイル `librewolf.overrides.cfg`（Windows では `%USERPROFILE%\.librewolf\` から読み込む） | `extensions/pref/autoconfig/src/prefcalls.js` 25–54 行目 | セキュリティ：Remilia は `%USERPROFILE%\.remilia\` から読み込み、ファイル名は変えない（SECURITY.md、S5） | 3b、完了（`static-verified`） |
-| 「について」ダイアログと `about:librewolf` ページ | `browser/base/content/aboutDialog.xhtml` 38、44、45 行目；`toolkit/content/librewolf.html`；`toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`；`docshell/build/components.conf` 18 行目 | ブランディング（表示テキスト）。`about:` のアドレスは 3b の未決事項 | 3b |
-| 設定画面 | `browser/components/preferences/librewolf.js`、`librewolf.inc.xhtml`；`browser/locales/en-US/browser/preferences/preferences.ftl`（46 行） | 名前とアイコンはブランディング。各項目の動作はそれぞれのカテゴリーに属する | 3b |
-| 埋め込みの文字列 | `appstrings.properties`（`patch.sh` が書き換え、12 行）；`dom/locales/en-US/chrome/appstrings.properties`；`lw/l10n/` のオーバーレイ（表示名を含む 1545 行） | ブランディング | 3b |
-| 開発ツールのロゴ | `devtools/client/aboutdebugging/src/actions/runtimes.js` 74 行目（`lw-logo-devtools.patch`） | ブランディング | 3b |
+| 「について」ダイアログと `about:librewolf` ページ | `browser/base/content/aboutDialog.xhtml` 38、44、45 行目；`toolkit/content/librewolf.html`；`toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`；`docshell/build/components.conf` 18 行目 | ブランディング：「について」ダイアログは Remilia と表示し、LibreWolf と Firefox をクレジットし、リポジトリにリンクする（B1 まで）。ページは `about:remilia` で、独自のテキストと新しいメッセージ ID を使う。内部のファイル名は残す | 3b、完了（`static-verified`） |
+| 設定画面 | `browser/components/preferences/librewolf.js`、`librewolf.inc.xhtml`；`browser/locales/en-US/browser/preferences/preferences.ftl`（46 行） | ブランディング：表示名は Remilia。設定画面のアイコンは LibreWolf のブランドではない汎用の錠前なので残す。各項目の動作はそれぞれのカテゴリーに属する | 3b、完了（`static-verified`） |
+| 埋め込みの文字列 | `appstrings.properties`（`patch.sh` が書き換え、12 行）；`dom/locales/en-US/chrome/appstrings.properties`；`lw/l10n/` のオーバーレイ（表示名を含む 1545 行） | ブランディング：en-US と `lw/l10n` のすべてのロケールで名前を Remilia にする（ロケールごとの語形変化を含む）。パッチは `scripts/branding_strings.py` が生成する | 3b、完了（`static-verified`） |
+| 開発ツールのロゴ | `devtools/client/aboutdebugging/src/actions/runtimes.js` 74 行目（`lw-logo-devtools.patch`） | ブランディング：画像をマスコットに置き換える（ファイル名は残す） | 3b、完了（`static-verified`） |
 | サポートとリリースノートのリンク | `lw/librewolf.cfg` 582–586 行目と 648 行目（`app.update.url.*`、`app.releaseNotesURL*`、`app.support.baseURL`）；`lw/policies.json` 93–94 行目（`SupportMenu`）と 60 行目（言語パックのメッセージ） | ブランディング（pref とポリシーの逸脱） | 3b、B1 が必要 |
 | 更新ホストと MAR 鍵 | `build/moz.build` 95 行目（`MOZ_APPUPDATE_HOST`）；`patch.sh` がコピーする `release_primary.der`、`release_secondary.der` | ブランディングではなくセキュリティ（ブラウザが受け入れる更新を決めるため） | 4a、B1・B2 が必要 |
 | uBlock Origin のアセットリストの場所 | `lw/librewolf.cfg` 996–999 行目（`librewolf.uBO.assetsBootstrapLocation`） | プライバシー | 4b |

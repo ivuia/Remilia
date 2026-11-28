@@ -1,0 +1,88 @@
+Category: branding
+Summary: the easter-egg page is about:remilia, with a text about the mascot, instead of about:librewolf
+
+Purpose: LibreWolf's about-librewolf.patch adds about:librewolf, a page with a
+mock quotation ("The Book of LibreWolf"), like Firefox's about:mozilla. Remilia
+keeps the page and gives it its own address and text: about:remilia shows a
+quotation about the mascot, in the Remilia palette. The message IDs change
+(about-remilia-*), so LibreWolf's translations of the old quotation are no
+longer used: every locale shows the English text until it is translated.
+Files: docshell/base/nsAboutRedirector.cpp and docshell/build/components.conf
+(the address), toolkit/content/librewolf.html (message IDs),
+toolkit/content/aboutLibreWolf.css (colours),
+toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl (text). The file
+names stay: they are internal, like librewolf.cfg.
+Text: draft by Claude for the maintainer's review (2026-11-28).
+Prefs touched: none.
+Upstreamable: no (Remilia identity).
+Reverting: the page is about:librewolf with LibreWolf's text again.
+
+--- a/docshell/base/nsAboutRedirector.cpp
++++ b/docshell/base/nsAboutRedirector.cpp
+@@ -155,7 +155,7 @@
+          nsIAboutModule::IS_SECURE_CHROME_UI},
+     {"mozilla", "chrome://global/content/mozilla.html",
+      nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT},
+-    {"librewolf", "chrome://global/content/librewolf.html",
++    {"remilia", "chrome://global/content/librewolf.html",
+      nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT},
+ #if !defined(ANDROID) && !defined(XP_WIN)
+     {"webauthn", "chrome://global/content/aboutWebauthn.html",
+--- a/docshell/build/components.conf
++++ b/docshell/build/components.conf
+@@ -15,7 +15,7 @@
+     'credits',
+     'fingerprintingprotection',
+     'httpsonlyerror',
+-    'librewolf',
++    'remilia',
+     'license',
+     'logging',
+     'logo',
+--- a/toolkit/content/aboutLibreWolf.css
++++ b/toolkit/content/aboutLibreWolf.css
+@@ -3,8 +3,8 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+ html {
+-  background: midnightblue radial-gradient(circle, #2929b8 0%, midnightblue 80%) center center / cover no-repeat;
+-  color: white;
++  background: #111014 radial-gradient(circle, #5a1426 0%, #310d18 45%, #111014 85%) center center / cover no-repeat;
++  color: #eae5e7;
+   font-style: italic;
+   text-rendering: optimizeLegibility;
+   min-height: 100%;
+--- a/toolkit/content/librewolf.html
++++ b/toolkit/content/librewolf.html
+@@ -11,15 +11,15 @@
+       content="default-src 'none'; style-src chrome:; object-src 'none'"
+     />
+     <meta charset="utf-8" />
+-    <title data-l10n-id="about-librewolf-title"></title>
++    <title data-l10n-id="about-remilia-title"></title>
+     <link rel="stylesheet" href="chrome://global/content/aboutLibreWolf.css" />
+     <link rel="localization" href="toolkit/about/aboutLibreWolf.ftl" />
+   </head>
+ 
+   <body>
+     <section>
+-      <p id="moztext" data-l10n-id="about-librewolf-quote"></p>
+-      <p id="from" data-l10n-id="about-librewolf-from"></p>
++      <p id="moztext" data-l10n-id="about-remilia-quote"></p>
++      <p id="from" data-l10n-id="about-remilia-from"></p>
+     </section>
+   </body>
+ </html>
+--- a/toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl
++++ b/toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl
+@@ -1,5 +1,5 @@
+-about-librewolf-title = The Book of LibreWolf, 10:22
+-about-librewolf-quote =
+-    As the <em>Castle</em> of the Indus River fell, some followers of the <em>Fox</em> have been left behind.
+-    Whilst the <em>Savior Dog</em> has rescued the <em>Wolf</em> from the storm, the <em>Fox</em> kept shivering in delusion.
+-about-librewolf-from = from <strong>The Book of LibreWolf,</strong> 10:22
++about-remilia-title = The Scarlet Chronicle, 11:28
++about-remilia-quote =
++    When the <em>Night</em> fell over the open web, the <em>Watchers</em> came for every footstep.
++    The <em>Scarlet Guardian</em> spread her wings over the <em>Wanderers</em>, and in her shadow no trail was left behind.
++about-remilia-from = from <strong>The Scarlet Chronicle,</strong> 11:28

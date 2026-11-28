@@ -1,2 +1,3 @@
 # Inherited files the branding category overwrites
 browser/app/module.ver
+devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg

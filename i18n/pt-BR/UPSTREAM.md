@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [UPSTREAM.md](../../UPSTREAM.md)
-> - **Source revision:** sha256:45f70569e82571d72e8c7aaa9c55bab9bf49dbd92976f2ebc19cf2e81c49e620
+> - **Source revision:** sha256:ca7f14592f378c822c804e78ef0730830946db28f51940956bf8fd05c8954516
 <!-- /i18n:meta -->
 
 # Sincronização com o upstream
@@ -110,10 +110,10 @@ Renomeá-los faria a segurança e a privacidade dependerem do branding.
 | Manifesto do executável | `browser/app/librewolf.exe.manifest` linhas 6, 9 | Branding: `browser/app/remilia.exe.manifest`, mesmo conteúdo com o nome Remilia | 3b, feito (`static-verified`) |
 | Nomes dos diretórios de perfil e de dados | `toolkit/xre/nsXREDirProvider.cpp` linhas 337, 430, 432, 1010, 1307, 1317 (`profile-directory.patch`, `mozilla-dirs.patch`); pasta de backup `browser/components/backup/BackupService.sys.mjs` linha 661 | Branding. A pasta de perfil decorre do nome do aplicativo. Linha 1307: a pasta de extensões por usuário no Windows é `%APPDATA%\Remilia\Extensions`. A linha 1010 é só do macOS | 3b; linha 1307 feita (`static-verified`) |
 | Arquivo de sobreposições do usuário `librewolf.overrides.cfg` (no Windows, lido de `%USERPROFILE%\.librewolf\`) | `extensions/pref/autoconfig/src/prefcalls.js` linhas 25–54 | Segurança: o Remilia o lê de `%USERPROFILE%\.remilia\`, com o mesmo nome de arquivo (SECURITY.md, S5) | 3b, feito (`static-verified`) |
-| Janela "Sobre" e página `about:librewolf` | `browser/base/content/aboutDialog.xhtml` linhas 38, 44, 45; `toolkit/content/librewolf.html`; `toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`; `docshell/build/components.conf` linha 18 | Branding (texto visível); o endereço `about:` é uma decisão em aberto da 3b | 3b |
-| Painel de configurações | `browser/components/preferences/librewolf.js`, `librewolf.inc.xhtml`; `browser/locales/en-US/browser/preferences/preferences.ftl` (46 linhas) | Branding para nomes e ícones; o comportamento de cada controle fica na sua própria categoria | 3b |
-| Strings fixas | `appstrings.properties` (reescrito pelo `patch.sh`, 12 linhas); `dom/locales/en-US/chrome/appstrings.properties`; sobreposições em `lw/l10n/` (1545 linhas com o nome visível) | Branding | 3b |
-| Logo das ferramentas de desenvolvedor | `devtools/client/aboutdebugging/src/actions/runtimes.js` linha 74 (`lw-logo-devtools.patch`) | Branding | 3b |
+| Janela "Sobre" e página `about:librewolf` | `browser/base/content/aboutDialog.xhtml` linhas 38, 44, 45; `toolkit/content/librewolf.html`; `toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`; `docshell/build/components.conf` linha 18 | Branding: a janela "Sobre" mostra Remilia, dá crédito ao LibreWolf e ao Firefox e aponta para o repositório (até B1); a página é `about:remilia`, com texto próprio e IDs de mensagem novos; os nomes internos dos arquivos ficam | 3b, feito (`static-verified`) |
+| Painel de configurações | `browser/components/preferences/librewolf.js`, `librewolf.inc.xhtml`; `browser/locales/en-US/browser/preferences/preferences.ftl` (46 linhas) | Branding: o nome visível é Remilia; o ícone do painel é um cadeado genérico, não a marca do LibreWolf, e fica; o comportamento de cada controle fica na sua própria categoria | 3b, feito (`static-verified`) |
+| Strings fixas | `appstrings.properties` (reescrito pelo `patch.sh`, 12 linhas); `dom/locales/en-US/chrome/appstrings.properties`; sobreposições em `lw/l10n/` (1545 linhas com o nome visível) | Branding: o nome é Remilia em en-US e em todos os idiomas de `lw/l10n`, com as formas flexionadas de cada idioma; patches gerados por `scripts/branding_strings.py` | 3b, feito (`static-verified`) |
+| Logo das ferramentas de desenvolvedor | `devtools/client/aboutdebugging/src/actions/runtimes.js` linha 74 (`lw-logo-devtools.patch`) | Branding: a imagem é substituída pelo mascote (o nome do arquivo fica) | 3b, feito (`static-verified`) |
 | Links de suporte e de notas de versão | `lw/librewolf.cfg` linhas 582–586 e 648 (`app.update.url.*`, `app.releaseNotesURL*`, `app.support.baseURL`); `lw/policies.json` linhas 93–94 (`SupportMenu`) e 60 (mensagem sobre pacotes de idioma) | Branding (desvios de pref e de política) | 3b, depende de B1 |
 | Host de atualização e chaves MAR | `build/moz.build` linha 95 (`MOZ_APPUPDATE_HOST`); `release_primary.der`, `release_secondary.der` copiados pelo `patch.sh` | Segurança, não branding: decidem quais atualizações o navegador aceita | 4a, depende de B1, B2 |
 | Local da lista de assets do uBlock Origin | `lw/librewolf.cfg` linhas 996–999 (`librewolf.uBO.assetsBootstrapLocation`) | Privacidade | 4b |

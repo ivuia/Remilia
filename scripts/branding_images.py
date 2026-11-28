@@ -6,8 +6,10 @@ The only source is the mascot vector, kept in the branding directory itself:
 
     remilia/branding/files/browser/branding/remilia/content/about-logo.svg
 
-Every PNG, ICO, BMP and JPEG of that directory is derived from it, so the
-images can be rebuilt after the vector changes:
+Every PNG, ICO, BMP and JPEG of that directory is derived from it, and so is
+the about:debugging logo (a square copy of the vector that replaces
+LibreWolf's devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg).
+The images can be rebuilt after the vector changes:
 
     python scripts/branding_images.py            # writes into the directory
     python scripts/branding_images.py --out DIR  # writes elsewhere (review)
@@ -26,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import re
 import shutil
 import struct
 import subprocess
@@ -39,8 +42,11 @@ except ImportError:  # pragma: no cover - host tool
     sys.exit("branding_images.py needs Pillow: python -m pip install Pillow")
 
 REPO = Path(__file__).resolve().parent.parent
-BRANDING = REPO / "remilia/branding/files/browser/branding/remilia"
+FILES = REPO / "remilia/branding/files"
+BRANDING = FILES / "browser/branding/remilia"
 MASTER = "content/about-logo.svg"
+# Square copy of the master for about:debugging (replaces LibreWolf's logo).
+DEVTOOLS_LOGO = "devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg"
 RENDER = 1024
 
 # Palette of the documentation site (docs/.vitepress/theme).
@@ -260,6 +266,17 @@ def build(art: Image.Image) -> dict[str, bytes]:
     return files
 
 
+def square_svg(svg: str) -> str:
+    """The master with a square viewBox, content centred: same drawing, no raster."""
+    m = re.search(r'viewBox="([\d.\s-]+)"', svg)
+    if not m:
+        sys.exit("master SVG has no viewBox")
+    x, y, w, h = (float(v) for v in m.group(1).split())
+    side = max(w, h)
+    box = f"{x - (side - w) / 2:g} {y - (side - h) / 2:g} {side:g} {side:g}"
+    return svg.replace(m.group(0), f'viewBox="{box}" width="256" height="256"', 1)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--chrome", help="Chrome/Chromium/Edge executable")
@@ -276,6 +293,11 @@ def main() -> int:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(blob)
         print(f"{len(blob):8d}  {rel}")
+    logo = square_svg(master.read_text(encoding="utf-8")).encode("utf-8")
+    dest = (FILES if args.out == BRANDING else args.out) / DEVTOOLS_LOGO
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(logo)
+    print(f"{len(logo):8d}  {DEVTOOLS_LOGO}")
     return 0
 
 
