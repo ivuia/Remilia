@@ -1,0 +1,5 @@
+# Remilia branding: executable name, branding directory and remoting name.
+# The branding directory's configure.sh sets the same names.
+ac_add_options --with-app-name=remilia # deviation: BRAND-001
+ac_add_options --with-branding=browser/branding/remilia # deviation: BRAND-002
+export MOZ_APP_REMOTINGNAME=Remilia # deviation: BRAND-003

@@ -1,0 +1,4 @@
+# id	kind	key	reference
+BRAND-001	mozconfig	with:app-name	UPSTREAM.md#rebranding-a-librewolf-tree-touch-points
+BRAND-002	mozconfig	with:branding	UPSTREAM.md#rebranding-a-librewolf-tree-touch-points
+BRAND-003	mozconfig	env:MOZ_APP_REMOTINGNAME	UPSTREAM.md#rebranding-a-librewolf-tree-touch-points
