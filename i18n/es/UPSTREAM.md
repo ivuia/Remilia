@@ -7,7 +7,7 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [UPSTREAM.md](../../UPSTREAM.md)
-> - **Source revision:** sha256:78b60c4f52a5aa358b5bae55549602fb82f0f7cdead29794fe77201d14c5e91b
+> - **Source revision:** sha256:45f70569e82571d72e8c7aaa9c55bab9bf49dbd92976f2ebc19cf2e81c49e620
 <!-- /i18n:meta -->
 
 # Sincronización con el upstream
@@ -109,11 +109,11 @@ de la imagen de marca.
 
 | Punto de contacto | Dónde | Categoría | Fase |
 |---|---|---|---|
-| Nombre de la aplicación, directorio de marca, nombre de remoting | `mozconfig` líneas 21, 23, 30; `browser/branding/librewolf/configure.sh` líneas 8–11; valores por defecto de vendor y nombre de aplicación en `toolkit/moz.configure` líneas 23, 37 | Imagen de marca (desviaciones de `mozconfig`) | 3b |
+| Nombre de la aplicación, directorio de marca, nombre de remoting | `mozconfig` líneas 21, 23, 30; `browser/branding/librewolf/configure.sh` líneas 8–11; valores por defecto de vendor y nombre de aplicación en `toolkit/moz.configure` líneas 23, 37 | Imagen de marca: `--with-app-name=remilia`, `--with-branding=browser/branding/remilia`, `MOZ_APP_REMOTINGNAME=Remilia` (desviaciones de `mozconfig`); el `configure.sh` del nuevo directorio define los mismos nombres | 3b, hecho (`static-verified`) |
 | ID de distribución `net.librewolf` | `mozconfig` línea 22 | Imagen de marca | 3b, depende de B1 |
-| Directorio de marca: iconos (`.ico`, `.png`, `.icns`, `.bmp`), logotipo, `brand.ftl`, `brand.dtd`, `brand.properties`, `branding.nsi` | `browser/branding/librewolf/` (42 entradas, copiadas por `patch.sh` desde `themes/` de LibreWolf) | Imagen de marca: un nuevo directorio de marca de Remilia; el de LibreWolf no se edita | 3b |
-| Manifiesto del ejecutable | `browser/app/librewolf.exe.manifest` líneas 6, 9 | Imagen de marca | 3b |
-| Nombres de los directorios de perfil y de datos | `toolkit/xre/nsXREDirProvider.cpp` líneas 337, 430, 432, 1010, 1307, 1317 (`profile-directory.patch`, `mozilla-dirs.patch`); carpeta de copia de seguridad `browser/components/backup/BackupService.sys.mjs` línea 661 | Imagen de marca | 3b |
+| Directorio de marca: iconos (`.ico`, `.png`, `.icns`, `.bmp`), logotipo, `brand.ftl`, `brand.dtd`, `brand.properties`, `branding.nsi` | `browser/branding/librewolf/` (42 entradas, copiadas por `patch.sh` desde `themes/` de LibreWolf) | Imagen de marca: un nuevo directorio de marca de Remilia, `browser/branding/remilia/`; el de LibreWolf no se edita. Sus imágenes se generan a partir de la mascota con `scripts/branding_images.py`; los archivos exclusivos de macOS quedan fuera | 3b, hecho (`static-verified`) |
+| Manifiesto del ejecutable | `browser/app/librewolf.exe.manifest` líneas 6, 9 | Imagen de marca: `browser/app/remilia.exe.manifest`, mismo contenido con el nombre Remilia | 3b, hecho (`static-verified`) |
+| Nombres de los directorios de perfil y de datos | `toolkit/xre/nsXREDirProvider.cpp` líneas 337, 430, 432, 1010, 1307, 1317 (`profile-directory.patch`, `mozilla-dirs.patch`); carpeta de copia de seguridad `browser/components/backup/BackupService.sys.mjs` línea 661 | Imagen de marca. La carpeta del perfil se deriva del nombre de la aplicación. Línea 1307: la carpeta de extensiones por usuario en Windows es `%APPDATA%\Remilia\Extensions`. La línea 1010 es solo de macOS | 3b; línea 1307 hecha (`static-verified`) |
 | Archivo de sobrescrituras del usuario `librewolf.overrides.cfg` (en Windows, leído de `%USERPROFILE%\.librewolf\`) | `extensions/pref/autoconfig/src/prefcalls.js` líneas 25–54 | Seguridad: Remilia lo lee de `%USERPROFILE%\.remilia\`, con el mismo nombre de archivo (SECURITY.md, S5) | 3b, hecho (`static-verified`) |
 | Ventana "Acerca de" y página `about:librewolf` | `browser/base/content/aboutDialog.xhtml` líneas 38, 44, 45; `toolkit/content/librewolf.html`; `toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`; `docshell/build/components.conf` línea 18 | Imagen de marca (texto visible); la dirección `about:` es una decisión abierta de 3b | 3b |
 | Panel de ajustes | `browser/components/preferences/librewolf.js`, `librewolf.inc.xhtml`; `browser/locales/en-US/browser/preferences/preferences.ftl` (46 líneas) | Imagen de marca para nombres e iconos; el comportamiento de cada control queda en su propia categoría | 3b |

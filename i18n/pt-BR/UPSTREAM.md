@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [UPSTREAM.md](../../UPSTREAM.md)
-> - **Source revision:** sha256:78b60c4f52a5aa358b5bae55549602fb82f0f7cdead29794fe77201d14c5e91b
+> - **Source revision:** sha256:45f70569e82571d72e8c7aaa9c55bab9bf49dbd92976f2ebc19cf2e81c49e620
 <!-- /i18n:meta -->
 
 # Sincronização com o upstream
@@ -104,11 +104,11 @@ Renomeá-los faria a segurança e a privacidade dependerem do branding.
 
 | Ponto de contato | Onde | Categoria | Fase |
 |---|---|---|---|
-| Nome do aplicativo, diretório de branding, nome de remoting | `mozconfig` linhas 21, 23, 30; `browser/branding/librewolf/configure.sh` linhas 8–11; padrões de vendor e nome do aplicativo em `toolkit/moz.configure` linhas 23, 37 | Branding (desvios de `mozconfig`) | 3b |
+| Nome do aplicativo, diretório de branding, nome de remoting | `mozconfig` linhas 21, 23, 30; `browser/branding/librewolf/configure.sh` linhas 8–11; padrões de vendor e nome do aplicativo em `toolkit/moz.configure` linhas 23, 37 | Branding: `--with-app-name=remilia`, `--with-branding=browser/branding/remilia`, `MOZ_APP_REMOTINGNAME=Remilia` (desvios de `mozconfig`); o `configure.sh` do novo diretório define os mesmos nomes | 3b, feito (`static-verified`) |
 | ID de distribuição `net.librewolf` | `mozconfig` linha 22 | Branding | 3b, depende de B1 |
-| Diretório de branding: ícones (`.ico`, `.png`, `.icns`, `.bmp`), wordmark, `brand.ftl`, `brand.dtd`, `brand.properties`, `branding.nsi` | `browser/branding/librewolf/` (42 entradas, copiadas pelo `patch.sh` de `themes/` do LibreWolf) | Branding: um novo diretório de branding do Remilia; o do LibreWolf não é editado | 3b |
-| Manifesto do executável | `browser/app/librewolf.exe.manifest` linhas 6, 9 | Branding | 3b |
-| Nomes dos diretórios de perfil e de dados | `toolkit/xre/nsXREDirProvider.cpp` linhas 337, 430, 432, 1010, 1307, 1317 (`profile-directory.patch`, `mozilla-dirs.patch`); pasta de backup `browser/components/backup/BackupService.sys.mjs` linha 661 | Branding | 3b |
+| Diretório de branding: ícones (`.ico`, `.png`, `.icns`, `.bmp`), wordmark, `brand.ftl`, `brand.dtd`, `brand.properties`, `branding.nsi` | `browser/branding/librewolf/` (42 entradas, copiadas pelo `patch.sh` de `themes/` do LibreWolf) | Branding: um novo diretório de branding da Remilia, `browser/branding/remilia/`; o do LibreWolf não é editado. Suas imagens são geradas a partir do mascote por `scripts/branding_images.py`; os arquivos exclusivos do macOS ficam de fora | 3b, feito (`static-verified`) |
+| Manifesto do executável | `browser/app/librewolf.exe.manifest` linhas 6, 9 | Branding: `browser/app/remilia.exe.manifest`, mesmo conteúdo com o nome Remilia | 3b, feito (`static-verified`) |
+| Nomes dos diretórios de perfil e de dados | `toolkit/xre/nsXREDirProvider.cpp` linhas 337, 430, 432, 1010, 1307, 1317 (`profile-directory.patch`, `mozilla-dirs.patch`); pasta de backup `browser/components/backup/BackupService.sys.mjs` linha 661 | Branding. A pasta de perfil decorre do nome do aplicativo. Linha 1307: a pasta de extensões por usuário no Windows é `%APPDATA%\Remilia\Extensions`. A linha 1010 é só do macOS | 3b; linha 1307 feita (`static-verified`) |
 | Arquivo de sobreposições do usuário `librewolf.overrides.cfg` (no Windows, lido de `%USERPROFILE%\.librewolf\`) | `extensions/pref/autoconfig/src/prefcalls.js` linhas 25–54 | Segurança: o Remilia o lê de `%USERPROFILE%\.remilia\`, com o mesmo nome de arquivo (SECURITY.md, S5) | 3b, feito (`static-verified`) |
 | Janela "Sobre" e página `about:librewolf` | `browser/base/content/aboutDialog.xhtml` linhas 38, 44, 45; `toolkit/content/librewolf.html`; `toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl`; `docshell/build/components.conf` linha 18 | Branding (texto visível); o endereço `about:` é uma decisão em aberto da 3b | 3b |
 | Painel de configurações | `browser/components/preferences/librewolf.js`, `librewolf.inc.xhtml`; `browser/locales/en-US/browser/preferences/preferences.ftl` (46 linhas) | Branding para nomes e ícones; o comportamento de cada controle fica na sua própria categoria | 3b |

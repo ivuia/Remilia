@@ -11,8 +11,11 @@
 #   - unit tests of the category tool (GNU patch and Python of the container)
 #   - REMILIA_LAYERS=none staging tree == preserved baseline tree (excluding
 #     the object directory and the provenance file); every difference listed
-#   - repository categories (remilia/) + exclusion list == none tree
-#   - LibreWolf patch exclusion: excluding one patch changes exactly its files;
+#   - repository categories (remilia/) + exclusion list: each category alone and
+#     all together change exactly the expected paths; every patch reverses
+#     with zero fuzz (an empty remilia/ must equal the none tree)
+#   - LibreWolf patch exclusion: excluding one patch changes exactly its files
+#     (compared with the repo tree, which has the same categories);
 #     an unknown entry stops the preparation before the tree is copied
 #   - fixtures (tests/layers/valid): each category alone and all together
 #     change exactly the expected paths; overlap report; provenance hashes;
@@ -144,19 +147,48 @@ else
 fi
 
 # --- 4. Repository categories (remilia/) + exclusion list ---------------------
-if prep repo; then
-  keep repo; manifest repo
-  compare repo-vs-none none.manifest repo.manifest
-  staging_remove "$STAGING_ROOT/repo"
-else
-  record FAIL prepare-repo "see prepare-repo.log"
-fi
+# Each category of remilia/ alone, then all together: every tree changes exactly
+# the paths the tool expects. In the all tree every patch then reverses with
+# zero fuzz, last applied first, leaving only files/ and config fragments.
+# With an empty remilia/ the all tree must equal the none tree.
+REPO_LAYERS=$REMILIA_ROOT/remilia
+repo_cats=()
+for c in build-fixes security privacy branding; do
+  [ ! -d "$REPO_LAYERS/$c" ] || repo_cats+=("$c")
+done
+record INFO repo-categories "${repo_cats[*]:-none}"
+for L in "${repo_cats[@]}" all; do
+  name="repo-$L"; [ "$L" != all ] || name=repo
+  "${LAYERS_PY[@]}" expected --layer-root "$REPO_LAYERS" --layers "$L" >"$REPORT/$name.expected"
+  if ! prep "$name" REMILIA_LAYERS="$L"; then
+    record FAIL "prepare-$name" "see prepare-$name.log"; continue
+  fi
+  keep "$name"; manifest "$name"
+  compare "$name-vs-none" none.manifest "$name.manifest" "$REPORT/$name.expected"
+  if [ "$L" = all ]; then
+    T=$(tree_of repo)
+    cp "$T/mozconfig" "$REPORT/repo.mozconfig"
+    cp "$REPORT/repo.manifest" "$REPORT/repo-applied.manifest"
+    rev_ok=PASS
+    "${LAYERS_PY[@]}" patches --layer-root "$REPO_LAYERS" --layers all | tac >"$REPORT/repo-reverse.order"
+    while read -r cat p; do
+      (cd "$T" && patch -R -p1 --fuzz=0 --batch --no-backup-if-mismatch --reject-file=- -i "$p") >>"$REPORT/repo-reverse.txt" 2>&1 ||
+        { rev_ok=FAIL; echo "FAILED: $cat $p" >>"$REPORT/repo-reverse.txt"; }
+    done <"$REPORT/repo-reverse.order"
+    record $rev_ok repo-reverse-all "$(wc -l <"$REPORT/repo-reverse.order") repository patch(es) reverse with zero fuzz"
+    "${LAYERS_PY[@]}" expected --layer-root "$REPO_LAYERS" --layers all --no-patches >"$REPORT/repo-reversed.expected"
+    manifest repo; mv "$REPORT/repo.manifest" "$REPORT/repo-reversed.manifest"
+    compare repo-reversed-vs-none none.manifest repo-reversed.manifest "$REPORT/repo-reversed.expected"
+  fi
+  staging_remove "$STAGING_ROOT/$name"
+done
 
 # --- 5. LibreWolf patch exclusions ----------------------------------------------
 "${LAYERS_PY[@]}" patch-targets "$LW_DIR/patches/msix.patch" >"$REPORT/exclude-msix.expected"
 if prep exclude-msix REMILIA_EXCLUDE_FILE="$FIXTURES/exclude-msix.txt"; then
   keep exclude-msix; manifest exclude-msix
-  compare exclude-msix-vs-none none.manifest exclude-msix.manifest "$REPORT/exclude-msix.expected"
+  # Same categories as the repo tree, so only the excluded patch's files differ.
+  compare exclude-msix-vs-repo repo-applied.manifest exclude-msix.manifest "$REPORT/exclude-msix.expected"
   grep -q '^Applying patches/msix.patch' "$STAGING_ROOT/exclude-msix/logs/patch.log" &&
     record FAIL exclude-msix-log "msix.patch was still applied" ||
     record PASS exclude-msix-log "patch.log has $(grep -c '^Applying ' "$STAGING_ROOT/exclude-msix/logs/patch.log") of 68 patches"

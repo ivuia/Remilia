@@ -10,9 +10,9 @@ blockers, and decisions. Status values: `done`, `in progress`, `todo`,
 (implemented and passed the static and tree checks, but not yet compiled or
 tested in a running browser; never equivalent to `done`).
 
-Last updated: 2026-11-26
+Last updated: 2026-11-28
 
-## Current phase: 3a closed by static verification (2026-11-26). Phase 3b — Branding awaits the maintainer's explicit authorization.
+## Current phase: 3b — Branding, in progress (authorized by the maintainer on 2026-11-27).
 
 ## Working rules
 
@@ -147,20 +147,23 @@ elsewhere (default-pref files, static prefs, the branding pref file, code)
 are not detected, and the identity inventory only covers text lines that
 contain "librewolf" (`remilia/README.md`, "What the checks cover").
 
-## Phase 3b — Branding `todo`
+## Phase 3b — Branding `in progress`
 
 Category: branding only. No privacy or security changes in this phase.
-Not started: awaiting the maintainer's explicit authorization.
+Authorized by the maintainer on 2026-11-27. Its items stay `static-verified`
+at most until Phase 5 checks them in a running browser.
 
-- [ ] Name Remilia: application name, remoting name, executable identity, profile directory (see UPSTREAM.md touch points). The internal `lw/` directory, `librewolf.cfg` name and `librewolf.*` pref namespace stay, so that security and privacy never depend on branding (`remilia/README.md`).
-- [ ] Logo concept: symmetrical bat-wing pair around a scarlet diamond. SVG master, tested at 16/32/64/128/256 px.
-- [ ] Variants: full colour, monochrome, light-background, dark-background, transparent.
-- [ ] `.ico` generation for Windows; installer bitmaps.
-- [ ] Branding directory replacing `--with-branding`.
+- [x] `static-verified` Name Remilia: executable `remilia.exe` (`--with-app-name=remilia`), displayed and remoting name `Remilia`, branding directory `browser/branding/remilia`, executable manifest, version resource (`module.ver`), Windows per-user extensions folder `%APPDATA%\Remilia\Extensions`. The profile folder `%APPDATA%\Remilia` follows from the name. The internal `lw/` directory, `librewolf.cfg` name and `librewolf.*` pref namespace stay, so that security and privacy never depend on branding (`remilia/README.md`). The distribution ID stays `net.librewolf` until B1.
+- [x] `static-verified` User overrides are read from `%USERPROFILE%\.remilia\`, not from LibreWolf's folder (security category, SECURITY.md S5).
+- [x] `static-verified` Logo: the Remilia mascot. Its SVG is the master of every branding image (`content/about-logo.svg` in the branding directory).
+- [x] `static-verified` Branding directory `browser/branding/remilia/`: brand strings, Windows icons (`.ico`, 16–256 px), Start-menu tiles, about-page logos, MSIX assets and installer bitmaps, all generated from the master by `scripts/branding_images.py`. macOS-only files are left out.
+- [ ] Icon legibility at 16 and 32 px: the mascot is wide and loses detail at these sizes; a simplified small-size variant may be needed.
+- [ ] Variants: monochrome, light-background, dark-background.
 - [ ] Browser theme with the palette from the brief (Firefox CSS, no framework).
 - [ ] Start page (local, no remote content, every element optional).
-- [ ] Pending from 3a: list the defaults in `browser/branding/librewolf/pref/firefox-branding.js` and the identity strings the inventory cannot see (remaining "Firefox" strings, binary assets); check every branding pref against them.
-- [ ] Gate (V0 + V1): branding alone and with the other categories; results recorded. Run-time checks wait for Phase 5.
+- [ ] LibreWolf identity outside the branding directory: about dialog and `about:librewolf`, settings pane, hard-coded strings, `lw/l10n` overlays, developer tools logo, and the remaining "Firefox" strings (UPSTREAM.md touch points).
+- [x] Pending from 3a: `browser/branding/librewolf/pref/firefox-branding.js` is empty in LibreWolf and stays empty in Remilia's branding directory, so no branding pref default is hidden there.
+- [x] Gate (V0 + V1) for the items marked above: V0 passes; V1 on 2026-11-28 passed 43 of 43 checks, with the security and branding categories each alone and together, and every patch reversed with zero fuzz. The remaining items repeat the gate. Run-time checks wait for Phase 5.
 
 ## Phase 4a — Security `todo`
 
@@ -250,3 +253,4 @@ collected by `tests/validation/validate_win64.py`; a person writes the verdicts.
 | A successful build is not a working browser; validation gate before anything is called functional | ARCHITECTURE.md §11; Validation checklist (this file) | Accepted |
 | Defer the first full build until branding, security and privacy are integrated; V0–V3 validation levels | ARCHITECTURE.md §11; Validation strategy (this file) | Accepted |
 | Phase 3a decisions: MPL-2.0, AutoConfig assembly rules, isolated staging, internal `librewolf.*` names kept, fixtures, resource guard | `remilia/README.md`; CONTRIBUTING.md (licensing); BUILD.md (resource guard) | Accepted |
+| Phase 3b decisions: the name Remilia, user overrides in `.remilia`, the mascot as logo, branding images generated from one master | UPSTREAM.md (touch points); SECURITY.md S5 | Accepted |

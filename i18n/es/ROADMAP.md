@@ -7,7 +7,7 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:7c173f95a3c52e9e5b8ad4d6ce1df15a5d1630ef3d47b0b79adf5ac36d4fdf33
+> - **Source revision:** sha256:fb7028a4cb61d651ad354ca0e17d93fe9b6092d54566d7c524631076fd644d19
 <!-- /i18n:meta -->
 
 # Hoja de ruta y estado
@@ -20,9 +20,9 @@ pendientes, bloqueos y decisiones. Valores de estado: `done` (completado),
 árbol, pero aún no compilado ni probado en un navegador en ejecución; nunca
 equivale a `done`).
 
-Última actualización: 2026-11-26
+Última actualización: 2026-11-28
 
-## Fase actual: 3a cerrada por verificación estática (2026-11-26). La Fase 3b — Imagen de marca espera la autorización explícita del mantenedor.
+## Fase actual: 3b — Imagen de marca, en curso (autorizada por el mantenedor el 2026-11-27).
 
 ## Reglas de trabajo
 
@@ -164,20 +164,23 @@ prefs estáticas, el archivo de prefs de la marca, código) no se detectan, y el
 inventario de identidad solo cubre líneas de texto que contienen "librewolf"
 (`remilia/README.md`, "What the checks cover").
 
-## Fase 3b — Imagen de marca `todo`
+## Fase 3b — Imagen de marca `in progress`
 
 Categoría: solo imagen de marca. En esta fase no hay cambios de privacidad ni de seguridad.
-No iniciada: espera la autorización explícita del mantenedor.
+Autorizada por el mantenedor el 2026-11-27. Sus elementos quedan como mucho en
+`static-verified` hasta que la Fase 5 los compruebe en un navegador en ejecución.
 
-- [ ] Nombre Remilia: nombre de la aplicación, remoting name, identidad de los ejecutables, directorio del perfil (ver los puntos de contacto en UPSTREAM.md). El directorio interno `lw/`, el nombre `librewolf.cfg` y el espacio de nombres de prefs `librewolf.*` se mantienen, para que la seguridad y la privacidad nunca dependan de la imagen de marca (`remilia/README.md`).
-- [ ] Concepto del logotipo: un par simétrico de alas de murciélago alrededor de un rombo escarlata. SVG maestro, probado a 16/32/64/128/256 px.
-- [ ] Variantes: a todo color, monocromo, para fondo claro, para fondo oscuro, transparente.
-- [ ] Generación de `.ico` para Windows; mapas de bits del instalador.
-- [ ] Directorio de imagen de marca que sustituye a `--with-branding`.
+- [x] `static-verified` Nombre Remilia: ejecutable `remilia.exe` (`--with-app-name=remilia`), nombre visible y remoting name `Remilia`, directorio de imagen de marca `browser/branding/remilia`, manifiesto del ejecutable, recurso de versión (`module.ver`), carpeta de extensiones por usuario en Windows `%APPDATA%\Remilia\Extensions`. La carpeta del perfil `%APPDATA%\Remilia` se deriva del nombre. El directorio interno `lw/`, el nombre `librewolf.cfg` y el espacio de nombres de prefs `librewolf.*` se mantienen, para que la seguridad y la privacidad nunca dependan de la imagen de marca (`remilia/README.md`). El ID de distribución sigue siendo `net.librewolf` hasta B1.
+- [x] `static-verified` Los overrides del usuario se leen de `%USERPROFILE%\.remilia\`, no de la carpeta de LibreWolf (categoría seguridad, SECURITY.md S5).
+- [x] `static-verified` Logotipo: la mascota de Remilia. Su SVG es el maestro de todas las imágenes de marca (`content/about-logo.svg` en el directorio de imagen de marca).
+- [x] `static-verified` Directorio de imagen de marca `browser/branding/remilia/`: cadenas de marca, iconos de Windows (`.ico`, 16–256 px), mosaicos del menú Inicio, logotipos de las páginas "acerca de", recursos MSIX y mapas de bits del instalador, todos generados a partir del maestro por `scripts/branding_images.py`. Los archivos exclusivos de macOS quedan fuera.
+- [ ] Legibilidad del icono a 16 y 32 px: la mascota es ancha y pierde detalle a esos tamaños; puede hacer falta una variante simplificada para tamaños pequeños.
+- [ ] Variantes: monocromo, para fondo claro, para fondo oscuro.
 - [ ] Tema del navegador con la paleta del briefing (CSS de Firefox, sin framework).
 - [ ] Página de inicio (local, sin contenido remoto, todos los elementos opcionales).
-- [ ] Pendiente de 3a: enumerar los valores por defecto de `browser/branding/librewolf/pref/firefox-branding.js` y las cadenas de identidad que el inventario no ve (cadenas "Firefox" restantes, recursos binarios); comprobar cada pref de marca contra ellos.
-- [ ] Punto de control (V0 + V1): imagen de marca sola y con las demás categorías; resultados registrados. Las comprobaciones en tiempo de ejecución esperan a la Fase 5.
+- [ ] Identidad de LibreWolf fuera del directorio de imagen de marca: ventana "Acerca de" y `about:librewolf`, panel de ajustes, cadenas fijas en el código, overlays `lw/l10n`, logotipo de las herramientas para desarrolladores y las cadenas "Firefox" restantes (puntos de contacto de UPSTREAM.md).
+- [x] Pendiente de 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vacío en LibreWolf y sigue vacío en el directorio de imagen de marca de Remilia, así que ahí no queda oculto ningún valor por defecto de pref de marca.
+- [x] Punto de control (V0 + V1) para los elementos marcados arriba: V0 pasa; el V1 del 2026-11-28 pasó 43 de 43 comprobaciones, con las categorías seguridad e imagen de marca cada una sola y juntas, y todos los parches revertidos con fuzz cero. Los elementos restantes repiten el punto de control. Las comprobaciones en tiempo de ejecución esperan a la Fase 5.
 
 ## Fase 4a — Seguridad `todo`
 
@@ -270,3 +273,4 @@ escribe los veredictos.
 | Una compilación correcta no es un navegador que funciona; punto de control de validación antes de calificar nada de funcional | ARCHITECTURE.md §11; Lista de comprobación de validación (este archivo) | Aceptada |
 | Aplazar la primera compilación completa hasta que la imagen de marca, la seguridad y la privacidad estén integradas; niveles de validación V0–V3 | ARCHITECTURE.md §11; Estrategia de validación (este archivo) | Aceptada |
 | Decisiones de la Fase 3a: MPL-2.0, reglas de composición de AutoConfig, staging aislado, nombres internos `librewolf.*` mantenidos, fixtures, vigilante de recursos | `remilia/README.md`; CONTRIBUTING.md (licencia); BUILD.md (vigilante de recursos) | Aceptada |
+| Decisiones de la Fase 3b: el nombre Remilia, overrides del usuario en `.remilia`, la mascota como logotipo, imágenes de marca generadas a partir de un maestro | UPSTREAM.md (puntos de contacto); SECURITY.md S5 | Aceptada |
