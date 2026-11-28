@@ -14,7 +14,8 @@
 #   - repository categories (remilia/) + exclusion list: each category alone and
 #     all together change exactly the expected paths; every patch reverses
 #     with zero fuzz (an empty remilia/ must equal the none tree)
-#   - LibreWolf patch exclusion: excluding one patch changes exactly its files;
+#   - LibreWolf patch exclusion: excluding one patch changes exactly its files
+#     (compared with the repo tree, which has the same categories);
 #     an unknown entry stops the preparation before the tree is copied
 #   - fixtures (tests/layers/valid): each category alone and all together
 #     change exactly the expected paths; overlap report; provenance hashes;
@@ -167,6 +168,7 @@ for L in "${repo_cats[@]}" all; do
   if [ "$L" = all ]; then
     T=$(tree_of repo)
     cp "$T/mozconfig" "$REPORT/repo.mozconfig"
+    cp "$REPORT/repo.manifest" "$REPORT/repo-applied.manifest"
     rev_ok=PASS
     "${LAYERS_PY[@]}" patches --layer-root "$REPO_LAYERS" --layers all | tac >"$REPORT/repo-reverse.order"
     while read -r cat p; do
@@ -185,7 +187,8 @@ done
 "${LAYERS_PY[@]}" patch-targets "$LW_DIR/patches/msix.patch" >"$REPORT/exclude-msix.expected"
 if prep exclude-msix REMILIA_EXCLUDE_FILE="$FIXTURES/exclude-msix.txt"; then
   keep exclude-msix; manifest exclude-msix
-  compare exclude-msix-vs-none none.manifest exclude-msix.manifest "$REPORT/exclude-msix.expected"
+  # Same categories as the repo tree, so only the excluded patch's files differ.
+  compare exclude-msix-vs-repo repo-applied.manifest exclude-msix.manifest "$REPORT/exclude-msix.expected"
   grep -q '^Applying patches/msix.patch' "$STAGING_ROOT/exclude-msix/logs/patch.log" &&
     record FAIL exclude-msix-log "msix.patch was still applied" ||
     record PASS exclude-msix-log "patch.log has $(grep -c '^Applying ' "$STAGING_ROOT/exclude-msix/logs/patch.log") of 68 patches"
