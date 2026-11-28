@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:e90eedcadd81af713f12b67cc283af1f16c11266c7fb96bb009a7a0d8a420b0b
+> - **Source revision:** sha256:1bf33ef599099d8f6f1c0016f46a0072f16d190aea11ebdeef22f37aa7c76248
 <!-- /i18n:meta -->
 
 # Roadmap e status
@@ -178,7 +178,7 @@ Autorizada pelo mantenedor em 2026-11-27. Seus itens ficam no máximo
 - [ ] Página inicial (local, sem conteúdo remoto, todos os elementos opcionais).
 - [x] `static-verified` Nome do LibreWolf fora do diretório de branding: strings en-US (painel de configurações, páginas de erro), a janela "Sobre" (texto que dá crédito ao LibreWolf e ao Firefox; link para o repositório até B1), as traduções `lw/l10n` de todos os idiomas, o logo do about:debugging e `about:remilia` no lugar de `about:librewolf`. Os patches do nome são gerados por `scripts/branding_strings.py`. V1 de 2026-11-28: 43 de 43 checagens.
 - [ ] Revisões: o texto do `about:remilia` (mantenedor) e as formas flexionadas do nome em estoniano, basco e polonês (falantes nativos).
-- [ ] Strings "Firefox" e "Mozilla" restantes que nomeiam o produto, como os favoritos padrão (pontos de contato do UPSTREAM.md).
+- [x] `static-verified` Strings "Firefox" e "Mozilla" revisadas (en-US): quase todas nomeiam produtos e serviços da Mozilla (Firefox Sync, Firefox para Android, a lista de autoridades certificadoras da Mozilla, as regras de extensões da Mozilla) e ficam. A página de erro de certificado não diz mais que o navegador é apoiado pela Mozilla, em nenhum idioma. Os favoritos padrão e o texto de boas-vindas nunca aparecem (política `NoDefaultBookmarks` do LibreWolf; provedor de onboarding travado em `null`).
 - [x] Pendente da 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vazio no LibreWolf e continua vazio no diretório de branding da Remilia, então nenhum padrão de pref de branding fica escondido ali.
 - [x] Portão (V0 + V1) para os itens marcados acima: o V0 passa; o V1 de 2026-11-28 passou em 43 de 43 checagens, com as categorias segurança e branding cada uma sozinha e juntas, e todos os patches revertidos com fuzz zero. Os itens restantes repetem o portão. As verificações em tempo de execução aguardam a Fase 5.
 

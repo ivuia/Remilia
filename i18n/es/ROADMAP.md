@@ -7,7 +7,7 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:e90eedcadd81af713f12b67cc283af1f16c11266c7fb96bb009a7a0d8a420b0b
+> - **Source revision:** sha256:1bf33ef599099d8f6f1c0016f46a0072f16d190aea11ebdeef22f37aa7c76248
 <!-- /i18n:meta -->
 
 # Hoja de ruta y estado
@@ -180,7 +180,7 @@ Autorizada por el mantenedor el 2026-11-27. Sus elementos quedan como mucho en
 - [ ] Página de inicio (local, sin contenido remoto, todos los elementos opcionales).
 - [x] `static-verified` Nombre de LibreWolf fuera del directorio de imagen de marca: cadenas en-US (panel de ajustes, páginas de error), la ventana "Acerca de" (texto que da crédito a LibreWolf y Firefox; enlace al repositorio hasta B1), las traducciones `lw/l10n` de todos los idiomas, el logotipo de about:debugging y `about:remilia` en lugar de `about:librewolf`. Los parches del nombre los genera `scripts/branding_strings.py`. V1 del 2026-11-28: 43 de 43 comprobaciones.
 - [ ] Revisiones: el texto de `about:remilia` (mantenedor) y las formas flexionadas del nombre en estonio, euskera y polaco (hablantes nativos).
-- [ ] Cadenas "Firefox" y "Mozilla" restantes que nombran el producto, como los marcadores por defecto (puntos de contacto de UPSTREAM.md).
+- [x] `static-verified` Cadenas "Firefox" y "Mozilla" revisadas (en-US): casi todas nombran productos y servicios de Mozilla (Firefox Sync, Firefox para Android, el almacén de autoridades de certificación de Mozilla, las políticas de complementos de Mozilla) y se mantienen. La página de error de certificado ya no dice que el navegador está respaldado por Mozilla, en ningún idioma. Los marcadores por defecto y el texto de bienvenida nunca aparecen (política `NoDefaultBookmarks` de LibreWolf; proveedor de onboarding bloqueado en `null`).
 - [x] Pendiente de 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vacío en LibreWolf y sigue vacío en el directorio de imagen de marca de Remilia, así que ahí no queda oculto ningún valor por defecto de pref de marca.
 - [x] Punto de control (V0 + V1) para los elementos marcados arriba: V0 pasa; el V1 del 2026-11-28 pasó 43 de 43 comprobaciones, con las categorías seguridad e imagen de marca cada una sola y juntas, y todos los parches revertidos con fuzz cero. Los elementos restantes repiten el punto de control. Las comprobaciones en tiempo de ejecución esperan a la Fase 5.
 

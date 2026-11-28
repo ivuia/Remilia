@@ -1,0 +1,29 @@
+Category: branding
+Summary: the certificate error page no longer says the browser is backed by Mozilla
+
+Purpose: when a connection is intercepted (MOZILLA_PKIX_ERROR_MITM_DETECTED),
+the error page shows cert-error-mitm-mozilla: "{ -brand-short-name } is
+backed by the non-profit Mozilla, which administers a completely open
+certificate authority (CA) store". With the name Remilia that claim is
+false. The line is no longer shown, in every locale (107 translations carry
+the same claim, so rewriting the en-US text would not be enough). The
+surrounding lines stay and remain true: cert-error-mitm-intro and
+cert-error-mitm-connection ("Remilia uses the Mozilla CA store to verify
+that a connection is secure...").
+Files: toolkit/content/aboutNetError.mjs (one addLabel call).
+Not changed: the message in certError.ftl and its translations (now unused);
+certErrorMitM2 in pipnss.properties, which no code uses.
+Prefs touched: none. Certificate checks are unchanged.
+Upstreamable: no (Remilia identity).
+Reverting: the page says Remilia is backed by Mozilla again.
+
+--- a/toolkit/content/aboutNetError.mjs
++++ b/toolkit/content/aboutNetError.mjs
+@@ -1082,7 +1082,6 @@
+       switch (failedCertInfo.errorCodeString) {
+         case "MOZILLA_PKIX_ERROR_MITM_DETECTED":
+           addLabel("cert-error-mitm-intro");
+-          addLabel("cert-error-mitm-mozilla");
+           addLabel("cert-error-mitm-connection");
+           break;
+         case "SEC_ERROR_UNKNOWN_ISSUER":
