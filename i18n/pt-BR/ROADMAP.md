@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:fb7028a4cb61d651ad354ca0e17d93fe9b6092d54566d7c524631076fd644d19
+> - **Source revision:** sha256:e90eedcadd81af713f12b67cc283af1f16c11266c7fb96bb009a7a0d8a420b0b
 <!-- /i18n:meta -->
 
 # Roadmap e status
@@ -176,7 +176,9 @@ Autorizada pelo mantenedor em 2026-11-27. Seus itens ficam no máximo
 - [ ] Variantes: monocromática, para fundo claro, para fundo escuro.
 - [ ] Tema do navegador com a paleta do briefing (CSS do Firefox, sem framework).
 - [ ] Página inicial (local, sem conteúdo remoto, todos os elementos opcionais).
-- [ ] Identidade do LibreWolf fora do diretório de branding: janela "Sobre" e `about:librewolf`, painel de configurações, strings fixas no código, overlays `lw/l10n`, logo das ferramentas de desenvolvedor e as strings "Firefox" restantes (pontos de contato do UPSTREAM.md).
+- [x] `static-verified` Nome do LibreWolf fora do diretório de branding: strings en-US (painel de configurações, páginas de erro), a janela "Sobre" (texto que dá crédito ao LibreWolf e ao Firefox; link para o repositório até B1), as traduções `lw/l10n` de todos os idiomas, o logo do about:debugging e `about:remilia` no lugar de `about:librewolf`. Os patches do nome são gerados por `scripts/branding_strings.py`. V1 de 2026-11-28: 43 de 43 checagens.
+- [ ] Revisões: o texto do `about:remilia` (mantenedor) e as formas flexionadas do nome em estoniano, basco e polonês (falantes nativos).
+- [ ] Strings "Firefox" e "Mozilla" restantes que nomeiam o produto, como os favoritos padrão (pontos de contato do UPSTREAM.md).
 - [x] Pendente da 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vazio no LibreWolf e continua vazio no diretório de branding da Remilia, então nenhum padrão de pref de branding fica escondido ali.
 - [x] Portão (V0 + V1) para os itens marcados acima: o V0 passa; o V1 de 2026-11-28 passou em 43 de 43 checagens, com as categorias segurança e branding cada uma sozinha e juntas, e todos os patches revertidos com fuzz zero. Os itens restantes repetem o portão. As verificações em tempo de execução aguardam a Fase 5.
 
