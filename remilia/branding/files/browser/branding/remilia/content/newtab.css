@@ -13,13 +13,23 @@
  * The ornaments (the divider under the logo, the wine glow at the top) can
  * be turned off in about:config: remilia.newtab.ornaments = false. */
 
-/* The logo is the app icon, the simplified bust: the full mascot, with its
- * wings, is too wide to read at the page's 64 px. */
+/* Only the wordmark: no mascot or icon next to it (less on the page). */
 .logo-and-wordmark .logo {
-  background-image: image-set(
-    url("chrome://branding/content/icon64.png"),
-    url("chrome://branding/content/icon128.png") 2x
-  );
+  display: none;
+}
+
+.logo-and-wordmark .wordmark {
+  margin-inline-start: 0;
+}
+
+/* When the page is otherwise empty (LibreWolf's default: no shortcuts,
+ * widgets or stories), Firefox centres the logo above the search box and
+ * shows the wordmark only in wide windows. With the logo gone, the
+ * wordmark is shown at every width there. In the sidebar layout (content
+ * turned on) Firefox's own rule stays, so the wordmark never overflows the
+ * sidebar. */
+.nova-enabled.logo-in-content .logo-and-wordmark .wordmark {
+  display: inline-block;
 }
 
 @media -moz-pref("remilia.newtab.ornaments") {
