@@ -7,14 +7,14 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [README.md](../../README.md)
-> - **Source revision:** sha256:ec08f1cc3da745d72fc40b8c849f820b151209ebb28bdb02bc47416fe9ce0003
+> - **Source revision:** sha256:522d56f3b91869951fc8fda9e4e334c44fc7399f5b7dd7a409ffd06a5bdae8eb
 <!-- /i18n:meta -->
 
 <!-- readme:logo -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../docs/public/brand/remilia-wordmark-3.svg">
-    <img src="../../docs/public/brand/remilia-wordmark-2.svg" alt="Remilia" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset="../../docs/public/brand/remilia-wordmark3.svg">
+    <img src="../../docs/public/brand/remilia-wordmark2.svg" alt="Remilia" width="520">
   </picture>
 </p>
 <!-- /readme:logo -->

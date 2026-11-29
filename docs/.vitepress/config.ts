@@ -26,7 +26,7 @@ export default defineConfig({
 
   head: [
     // `head` is not rewritten with `base`, so the prefix is written out here.
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}brand/remilia-hat.svg` }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}brand/remilia-hat1.svg` }],
     ['meta', { name: 'theme-color', content: '#111014' }],
   ],
 
@@ -43,7 +43,7 @@ export default defineConfig({
 
   themeConfig: {
     // Wordmark 3 (flat scarlet): the cleanest at small sizes on a dark background.
-    logo: { src: '/brand/remilia-wordmark-3.svg', alt: 'Remilia' },
+    logo: { src: '/brand/remilia-wordmark3.svg', alt: 'Remilia' },
     siteTitle: false,
 
     nav: [

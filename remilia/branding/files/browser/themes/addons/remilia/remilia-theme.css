@@ -1,0 +1,43 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Remilia theme: what the colors in manifest.json cannot express.
+ * Loaded into each browser window only while this theme is active.
+ *
+ * The selected tab has no outline (tab_line is transparent). It is a little
+ * lighter than the other tabs and has a short scarlet indicator: at its foot
+ * when tabs are horizontal, at its start when they are vertical. The
+ * indicator is a background layer, so it never changes the tab's size. */
+
+:root {
+  --remilia-tab-indicator: #A6192E;
+  --remilia-tab-indicator-length: 16px;
+  --remilia-tab-indicator-thickness: 2px;
+}
+
+.tab-background[selected]:not([multiselected]) {
+  background-image: linear-gradient(var(--remilia-tab-indicator), var(--remilia-tab-indicator));
+  background-repeat: no-repeat;
+
+  #tabbrowser-tabs[orient="horizontal"] & {
+    background-size: var(--remilia-tab-indicator-length) var(--remilia-tab-indicator-thickness);
+    background-position: center bottom 2px;
+  }
+
+  #tabbrowser-tabs[orient="vertical"] & {
+    background-size: var(--remilia-tab-indicator-thickness) var(--remilia-tab-indicator-length);
+    background-position: left 2px center;
+
+    &:-moz-locale-dir(rtl) {
+      background-position: right 2px center;
+    }
+  }
+}
+
+/* High contrast keeps Firefox's own, system-colored selection. */
+@media (forced-colors) or (prefers-contrast) {
+  .tab-background[selected] {
+    background-image: none;
+  }
+}

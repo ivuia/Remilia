@@ -28,7 +28,7 @@ import { withBase } from 'vitepress'
 </section>
 
 <div class="rm-divider" aria-hidden="true">
-  <img src="/brand/remilia-hat.svg" alt="" width="345" height="146">
+  <img src="/brand/remilia-hat1.svg" alt="" width="345" height="146">
 </div>
 
 <section class="rm-goals" aria-label="Design goals">
