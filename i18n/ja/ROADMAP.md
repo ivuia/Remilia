@@ -7,7 +7,7 @@
 > - **Language:** ja
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:b032f2800680bffe9461c07694db3359bc8dc617f4eb4de30090569fb82bea4c
+> - **Source revision:** sha256:b6362e1b2e5235966b1260a9d576cc3a0abf88c64a12353d7ff084cabba6b22e
 <!-- /i18n:meta -->
 
 # ロードマップと進捗状況
@@ -163,7 +163,7 @@
 - [x] `static-verified` アプリのアイコン：メンテナーが描いたマスコットの簡略化した胸像（`docs/public/brand/ico1.svg`）。16 px と 32 px でも判別できる。Windows が表示するすべてのアイコン（実行ファイルとタスクバー、スタートメニューのタイル、MSIX のアセット、ファイルの種類、プライベートブラウジング）をここから生成する。大きなイラスト（「について」ダイアログのロゴ、インストーラー）には完全なマスコットを使い続ける。
 - [x] バリエーション：胸像と帽子のモノクロのシルエット。明るい背景用は暗い色（`#0b050c`、`ico2.svg`、`remilia-hat2.svg`）、暗い背景用は明るい色（`#dbd0dd`、`ico3.svg`、`remilia-hat3.svg`）。`docs/public/brand/` にある。
 - [x] `static-verified` ブラウザテーマ「Remilia」：Firefox のライトやダークと同じ組み込みテーマで、既定だがロックはしない（branding カテゴリーの `prefs.cfg` の `extensions.activeThemeID`）。暗い面（ウィンドウ `#111014`、タブバーとツールバー `#17151A`、選択中のタブとアドレスバー `#1D1A20`、境界線 `#302A32`）、ホバーとメニューの選択には Deep Wine `#310D18`、スカーレットはアクティブな要素だけ（選択中のタブの下の短いインジケーター、ページの読み込み、キーボードフォーカス）。Firefox のテーマカラーと小さなスタイルシート 1 つ。フォントはシステムのもの。ハイコントラストモードでは Firefox 自身の色を使う。コウモリの翼や装飾の要素はスタートページで扱う。
-- [ ] スタートページ（ローカルのみ、リモートコンテンツなし、すべての要素を任意で表示）。
+- [x] `static-verified` スタートページ：Firefox の新しいタブページをそのまま使う（検索、ショートカット、ウィジェット、壁紙は、それぞれ「カスタマイズ」パネルで任意に切り替えられる）。そこにブランディングディレクトリの Remilia のレイヤー（`content/newtab.css`、パッチ 0007 で読み込む）を重ねる：ワードマークだけを表示（横のロゴはなし）、その下にコウモリの記号を入れた細い区切り線、ダークモードでは上部にかすかなワイン色の光。ネットワークからは何も読み込まない。装飾は `remilia.newtab.ornaments` で無効にできる。
 - [x] `static-verified` ブランディングディレクトリ外の LibreWolf という名前：en-US の文字列（設定画面、エラーページ）、「について」ダイアログ（LibreWolf と Firefox をクレジットするテキスト、B1 まではリポジトリへのリンク）、すべてのロケールの `lw/l10n` の翻訳、about:debugging のロゴ、`about:librewolf` に代わる `about:remilia`。名前のパッチは `scripts/branding_strings.py` が生成する。2026-11-28 の V1：43 件中 43 件のチェックに合格。
 - [ ] レビュー：`about:remilia` のテキスト（メンテナー）、エストニア語・バスク語・ポーランド語での名前の語形変化（ネイティブ話者）。
 - [x] `static-verified` "Firefox" と "Mozilla" の文字列を確認（en-US）：ほとんどは Mozilla の製品やサービス（Firefox Sync、Android 版 Firefox、Mozilla の認証局ストア、Mozilla のアドオンポリシー）を指すため、そのまま残す。証明書エラーページは、どの言語でも「ブラウザーが Mozilla に支えられている」とは表示しなくなった。既定のブックマークとオンボーディングの文章は表示されない（LibreWolf の `NoDefaultBookmarks` ポリシー、オンボーディングのプロバイダーは `null` に固定）。
@@ -191,6 +191,7 @@
 - [ ] 文書化された相違点だけを含むプライバシーの pref。それ以外はすべて LibreWolf から継承する：トラッキング防止、フィンガープリンティング、テレメトリ、Cookie とストレージ、DNS over HTTPS、WebRTC。
 - [ ] D1〜D3 を解決する。
 - [ ] 設定 UI：わかりやすい説明を付け、RFP の副作用と切り替えを提示する。
+- [ ] Mozilla のサーバーから来る新しいタブページのコード：新しいタブのアドオンの自動更新（`browser.newtabpage.trainhopAddon.*`）と、リモートレンダラー（`browser.newtabpage.activity-stream.remote-renderer.enabled`、既定では無効）の使用を認めるかを決める。フェーズ 3b で発見。LibreWolf はこれらを設定していない。
 - [ ] uBlock Origin：AMO 署名済みの xpi を固定し（SHA-256）、`distribution/extensions/` に同梱する。
 - [ ] Remilia の `assets.json`（uBO の標準 + `spa-1`、LibreWolf による追加分、評価中のブラジルのリスト）を `assetsBootstrapLocation` で提供する。
 - [ ] 3a からの持ち越し：`librewolf.cfg` 以外で設定されるプライバシー関連の pref の既定値はチェックで検出されない。プライバシーの pref を設定する前にこれを確認し、ツールで扱うべきかを決める。
@@ -258,4 +259,4 @@ Windows 10 x64（メンテナーのマシン）で新しいプロファイルを
 | ビルドの成功は動作するブラウザを意味しない。何かを「動作する」と呼ぶ前に検証のゲートを設ける | ARCHITECTURE.md §11、検証チェックリスト（このファイル） | 承認済み |
 | ブランディング、セキュリティ、プライバシーが統合されるまで最初のフルビルドを延期する。検証レベル V0〜V3 | ARCHITECTURE.md §11、検証の方針（このファイル） | 承認済み |
 | フェーズ 3a の決定：MPL-2.0、AutoConfig の組み立てルール、隔離されたステージング、内部名 `librewolf.*` の維持、フィクスチャ、リソース監視 | `remilia/README.md`、CONTRIBUTING.md（ライセンス）、BUILD.md（リソース監視） | 承認済み |
-| フェーズ 3b の決定：Remilia という名前、ユーザーのオーバーライドを `.remilia` に置くこと、マスコットをロゴにすること、1 つのマスターから生成するブランディング画像、簡略化した胸像をアプリのアイコンにすること、Remilia テーマを既定にすること（ロックなし） | UPSTREAM.md（変更箇所）、SECURITY.md S5 | 承認済み |
+| フェーズ 3b の決定：Remilia という名前、ユーザーのオーバーライドを `.remilia` に置くこと、マスコットをロゴにすること、1 つのマスターから生成するブランディング画像、簡略化した胸像をアプリのアイコンにすること、Remilia テーマを既定にすること（ロックなし）、Firefox の新しいタブページに Remilia のレイヤーを重ねて使うこと | UPSTREAM.md（変更箇所）、SECURITY.md S5 | 承認済み |
