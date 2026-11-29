@@ -2,14 +2,20 @@
 # SPDX-License-Identifier: MPL-2.0
 """Generate the raster images of Remilia's branding directory.
 
-The only source is the mascot vector, kept in the branding directory itself:
+Two vectors are the sources:
 
-    remilia/branding/files/browser/branding/remilia/content/about-logo.svg
+  - the app icon, a simplified bust of the mascot drawn by the maintainer:
+        docs/public/brand/remilia-icon.svg
+    It makes every icon Windows shows (the .exe, taskbar, Start-menu tiles,
+    MSIX assets, file types, private browsing) and the about:debugging logo
+    (a square copy that replaces LibreWolf's
+    devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg);
+  - the full mascot, kept in the branding directory itself:
+        remilia/branding/files/browser/branding/remilia/content/about-logo.svg
+    It makes the illustrations shown large: the About dialog logo, about.png
+    and the installer images.
 
-Every PNG, ICO, BMP and JPEG of that directory is derived from it, and so is
-the about:debugging logo (a square copy of the vector that replaces
-LibreWolf's devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg).
-The images can be rebuilt after the vector changes:
+The images can be rebuilt after a vector changes:
 
     python scripts/branding_images.py            # writes into the directory
     python scripts/branding_images.py --out DIR  # writes elsewhere (review)
@@ -45,6 +51,7 @@ REPO = Path(__file__).resolve().parent.parent
 FILES = REPO / "remilia/branding/files"
 BRANDING = FILES / "browser/branding/remilia"
 MASTER = "content/about-logo.svg"
+ICON = REPO / "docs/public/brand/remilia-icon.svg"
 # Square copy of the master for about:debugging (replaces LibreWolf's logo).
 DEVTOOLS_LOGO = "devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg"
 RENDER = 1024
@@ -191,7 +198,8 @@ def ico_bytes(frames: list[Image.Image]) -> bytes:
     return out + b"".join(data)
 
 
-def build(art: Image.Image) -> dict[str, bytes]:
+def build(art: Image.Image, mark: Image.Image) -> dict[str, bytes]:
+    """art: the full mascot (illustrations); mark: the app icon (icons)."""
     files: dict[str, bytes] = {}
 
     def png(name, im):
@@ -210,53 +218,54 @@ def build(art: Image.Image) -> dict[str, bytes]:
         im.save(buf, "BMP")
         files[name] = buf.getvalue()
 
-    icon = lambda s: fit(art, s, s, pad=0.02)  # noqa: E731
+    icon = lambda s: fit(mark, s, s, pad=0.02)  # noqa: E731
+    logo = lambda s: fit(art, s, s, pad=0.02)  # noqa: E731
     app_sizes = [16, 20, 24, 32, 40, 48, 64, 256]
 
     for s in (16, 22, 24, 32, 48, 64, 128, 256):
         png(f"default{s}.png", icon(s))
     ico("firefox.ico", icon, app_sizes)
     ico("firefox64.ico", icon, app_sizes)
-    ico("pbmode.ico", lambda s: disc(art, s), [16, 24, 32, 48, 64, 256])
-    ico("document.ico", lambda s: document(art, s, False), [16, 24, 32, 48, 64, 256])
-    ico("document_pdf.ico", lambda s: document(art, s, True), [16, 24, 32, 48, 64, 256])
+    ico("pbmode.ico", lambda s: disc(mark, s), [16, 24, 32, 48, 64, 256])
+    ico("document.ico", lambda s: document(mark, s, False), [16, 24, 32, 48, 64, 256])
+    ico("document_pdf.ico", lambda s: document(mark, s, True), [16, 24, 32, 48, 64, 256])
     ico("newtab.ico", lambda s: glyph("newtab", s), [16, 32])
     ico("newwindow.ico", lambda s: glyph("newwindow", s), [16, 32])
 
     # Start-menu tiles; the tile colour is in *.VisualElementsManifest.xml.
-    png("VisualElements_150.png", fit(art, 150, 150, pad=0.16))
-    png("VisualElements_70.png", fit(art, 70, 70, pad=0.12))
-    png("PrivateBrowsing_150.png", disc(art, 270))
-    png("PrivateBrowsing_70.png", disc(art, 126))
+    png("VisualElements_150.png", fit(mark, 150, 150, pad=0.16))
+    png("VisualElements_70.png", fit(mark, 70, 70, pad=0.12))
+    png("PrivateBrowsing_150.png", disc(mark, 270))
+    png("PrivateBrowsing_70.png", disc(mark, 126))
 
     # chrome://branding/content/
-    png("content/about-logo.png", icon(192))
-    png("content/about-logo@2x.png", icon(384))
+    png("content/about-logo.png", logo(192))
+    png("content/about-logo@2x.png", logo(384))
     png("content/about-logo-private.png", disc(art, 192))
     png("content/about-logo-private@2x.png", disc(art, 384))
     png("content/about.png", on_color(fit(art, 300, 236, pad=0.12), BG))
 
     # MSIX package assets (mach repackage msix).
     a = "msix/Assets/"
-    png(a + "Document44x44.png", document(art, 44, False))
-    png(a + "LargeTile.scale-200.png", fit(art, 620, 620, pad=0.16))
-    png(a + "SmallTile.scale-200.png", fit(art, 142, 142, pad=0.12))
-    png(a + "Square150x150Logo.scale-200.png", fit(art, 300, 300, pad=0.16))
+    png(a + "Document44x44.png", document(mark, 44, False))
+    png(a + "LargeTile.scale-200.png", fit(mark, 620, 620, pad=0.16))
+    png(a + "SmallTile.scale-200.png", fit(mark, 142, 142, pad=0.12))
+    png(a + "Square150x150Logo.scale-200.png", fit(mark, 300, 300, pad=0.16))
     png(a + "Square44x44Logo.scale-200.png", icon(88))
     for n in ("Square44x44Logo.targetsize-256.png",
               "Square44x44Logo.altform-unplated_targetsize-256.png",
               "Square44x44Logo.altform-lightunplated_targetsize-256.png"):
         png(a + n, icon(256))
     png(a + "StoreLogo.scale-200.png", icon(100))
-    png(a + "Wide310x150Logo.scale-200.png", fit(art, 620, 300, pad=0.12))
+    png(a + "Wide310x150Logo.scale-200.png", fit(mark, 620, 300, pad=0.12))
 
     # NSIS installer (Phase 8) and stub installer.
     head = fit(art, 150, 57, pad=0.06, align="right")
     bmp("wizHeader.bmp", on_color(head, (255, 255, 255)))
     bmp("wizHeaderRTL.bmp", on_color(head.transpose(Image.FLIP_LEFT_RIGHT), (255, 255, 255)))
-    mark = Image.new("RGBA", (164, 314), (0, 0, 0, 0))
-    mark.alpha_composite(fit(art, 164, 164, pad=0.08), (0, 40))
-    bmp("wizWatermark.bmp", on_color(mark, BG))
+    side = Image.new("RGBA", (164, 314), (0, 0, 0, 0))
+    side.alpha_composite(fit(art, 164, 164, pad=0.08), (0, 40))
+    bmp("wizWatermark.bmp", on_color(side, BG))
     for name, (w, h) in (("bgstub.jpg", (672, 411)), ("bgstub_2x.jpg", (1344, 822)),
                          ("stubinstaller/bgstub.jpg", (672, 411))):
         stub = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -287,13 +296,16 @@ def main() -> int:
     master = BRANDING / MASTER
     if not master.is_file():
         sys.exit(f"master vector not found: {master}")
-    art = render_master(master, find_chrome(args.chrome))
-    for rel, blob in sorted(build(art).items()):
+    if not ICON.is_file():
+        sys.exit(f"icon vector not found: {ICON}")
+    chrome = find_chrome(args.chrome)
+    art, mark = render_master(master, chrome), render_master(ICON, chrome)
+    for rel, blob in sorted(build(art, mark).items()):
         dest = args.out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(blob)
         print(f"{len(blob):8d}  {rel}")
-    logo = square_svg(master.read_text(encoding="utf-8")).encode("utf-8")
+    logo = square_svg(ICON.read_text(encoding="utf-8")).encode("utf-8")
     dest = (FILES if args.out == BRANDING else args.out) / DEVTOOLS_LOGO
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(logo)
