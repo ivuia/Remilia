@@ -7,7 +7,7 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:1bf33ef599099d8f6f1c0016f46a0072f16d190aea11ebdeef22f37aa7c76248
+> - **Source revision:** sha256:b032f2800680bffe9461c07694db3359bc8dc617f4eb4de30090569fb82bea4c
 <!-- /i18n:meta -->
 
 # Hoja de ruta y estado
@@ -174,9 +174,9 @@ Autorizada por el mantenedor el 2026-11-27. Sus elementos quedan como mucho en
 - [x] `static-verified` Los overrides del usuario se leen de `%USERPROFILE%\.remilia\`, no de la carpeta de LibreWolf (categoría seguridad, SECURITY.md S5).
 - [x] `static-verified` Logotipo: la mascota de Remilia. Su SVG es el maestro de todas las imágenes de marca (`content/about-logo.svg` en el directorio de imagen de marca).
 - [x] `static-verified` Directorio de imagen de marca `browser/branding/remilia/`: cadenas de marca, iconos de Windows (`.ico`, 16–256 px), mosaicos del menú Inicio, logotipos de las páginas "acerca de", recursos MSIX y mapas de bits del instalador, todos generados a partir del maestro por `scripts/branding_images.py`. Los archivos exclusivos de macOS quedan fuera.
-- [ ] Legibilidad del icono a 16 y 32 px: la mascota es ancha y pierde detalle a esos tamaños; puede hacer falta una variante simplificada para tamaños pequeños.
-- [ ] Variantes: monocromo, para fondo claro, para fondo oscuro.
-- [ ] Tema del navegador con la paleta del briefing (CSS de Firefox, sin framework).
+- [x] `static-verified` Icono de la aplicación: un busto simplificado de la mascota dibujado por el mantenedor (`docs/public/brand/ico1.svg`), legible a 16 y 32 px. Genera todos los iconos que muestra Windows: el ejecutable y la barra de tareas, los mosaicos del menú Inicio, los recursos MSIX, los tipos de archivo y la navegación privada. La mascota completa se mantiene en las ilustraciones grandes (logotipo de la ventana "Acerca de", instalador).
+- [x] Variantes: siluetas monocromáticas del busto y del sombrero, oscuras (`#0b050c`) para fondo claro (`ico2.svg`, `remilia-hat2.svg`) y claras (`#dbd0dd`) para fondo oscuro (`ico3.svg`, `remilia-hat3.svg`), en `docs/public/brand/`.
+- [x] `static-verified` Tema del navegador "Remilia": un tema integrado, como el Claro y el Oscuro de Firefox, predeterminado pero no bloqueado (`extensions.activeThemeID` en el `prefs.cfg` de la categoría branding). Superficies oscuras (ventana `#111014`, barras de pestañas y de herramientas `#17151A`, pestaña seleccionada y barra de direcciones `#1D1A20`, bordes `#302A32`), Deep Wine `#310D18` para el hover y la selección en menús, escarlata solo en elementos activos: un indicador corto bajo la pestaña seleccionada, la carga de la página, el foco del teclado. Colores de tema de Firefox más una hoja de estilo pequeña; fuente del sistema; el modo de alto contraste mantiene los colores propios de Firefox. Los detalles de alas de murciélago y ornamentos quedan para la página de inicio.
 - [ ] Página de inicio (local, sin contenido remoto, todos los elementos opcionales).
 - [x] `static-verified` Nombre de LibreWolf fuera del directorio de imagen de marca: cadenas en-US (panel de ajustes, páginas de error), la ventana "Acerca de" (texto que da crédito a LibreWolf y Firefox; enlace al repositorio hasta B1), las traducciones `lw/l10n` de todos los idiomas, el logotipo de about:debugging y `about:remilia` en lugar de `about:librewolf`. Los parches del nombre los genera `scripts/branding_strings.py`. V1 del 2026-11-28: 43 de 43 comprobaciones.
 - [ ] Revisiones: el texto de `about:remilia` (mantenedor) y las formas flexionadas del nombre en estonio, euskera y polaco (hablantes nativos).
@@ -275,4 +275,4 @@ escribe los veredictos.
 | Una compilación correcta no es un navegador que funciona; punto de control de validación antes de calificar nada de funcional | ARCHITECTURE.md §11; Lista de comprobación de validación (este archivo) | Aceptada |
 | Aplazar la primera compilación completa hasta que la imagen de marca, la seguridad y la privacidad estén integradas; niveles de validación V0–V3 | ARCHITECTURE.md §11; Estrategia de validación (este archivo) | Aceptada |
 | Decisiones de la Fase 3a: MPL-2.0, reglas de composición de AutoConfig, staging aislado, nombres internos `librewolf.*` mantenidos, fixtures, vigilante de recursos | `remilia/README.md`; CONTRIBUTING.md (licencia); BUILD.md (vigilante de recursos) | Aceptada |
-| Decisiones de la Fase 3b: el nombre Remilia, overrides del usuario en `.remilia`, la mascota como logotipo, imágenes de marca generadas a partir de un maestro | UPSTREAM.md (puntos de contacto); SECURITY.md S5 | Aceptada |
+| Decisiones de la Fase 3b: el nombre Remilia, overrides del usuario en `.remilia`, la mascota como logotipo, imágenes de marca generadas a partir de un maestro, el busto simplificado como icono de la aplicación, el tema Remilia como predeterminado (no bloqueado) | UPSTREAM.md (puntos de contacto); SECURITY.md S5 | Aceptada |
