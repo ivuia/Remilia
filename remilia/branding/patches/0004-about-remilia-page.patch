@@ -12,7 +12,7 @@ Files: docshell/base/nsAboutRedirector.cpp and docshell/build/components.conf
 toolkit/content/aboutLibreWolf.css (colours),
 toolkit/locales/en-US/toolkit/about/aboutLibreWolf.ftl (text). The file
 names stay: they are internal, like librewolf.cfg.
-Text: written by Claude, approved by the maintainer on 2026-11-29.
+Text: approved by the maintainer on 2026-11-29.
 Prefs touched: none.
 Upstreamable: no (Remilia identity).
 Reverting: the page is about:librewolf with LibreWolf's text again.
