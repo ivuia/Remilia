@@ -1,0 +1,64 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Remilia's identity on the new tab page (about:newtab, about:home).
+ *
+ * The page stays Firefox's: search, shortcuts, widgets and wallpapers work
+ * and are turned on or off in its own "Customize" panel. This sheet only
+ * adds a light layer on top. It is linked after Firefox's stylesheet
+ * (branding patch 0007) and loads nothing from the network: every image is
+ * in chrome://branding/content/.
+ *
+ * The ornaments (the divider under the logo, the wine glow at the top) can
+ * be turned off in about:config: remilia.newtab.ornaments = false. */
+
+/* The logo is the app icon, the simplified bust: the full mascot, with its
+ * wings, is too wide to read at the page's 64 px. */
+.logo-and-wordmark .logo {
+  background-image: image-set(
+    url("chrome://branding/content/icon64.png"),
+    url("chrome://branding/content/icon128.png") 2x
+  );
+}
+
+@media -moz-pref("remilia.newtab.ornaments") {
+  /* A thin divider with the bat symbol under the logo. Only in the layout
+   * where the logo sits above the search box (no recommended stories, as
+   * LibreWolf ships); with stories on, Firefox moves the logo to a corner.
+   * It is drawn inside the logo's bottom margin, so nothing moves. */
+  .no-recommended-stories .logo-and-wordmark {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      translate: -50% 0;
+      width: 240px;
+      height: 20px;
+      background: url("chrome://branding/content/newtab-ornament.svg") no-repeat center / contain;
+      pointer-events: none;
+    }
+  }
+
+  /* A faint wine glow at the top of the page, in dark mode and only while
+   * no wallpaper is chosen (a wallpaper always wins). */
+  @media (prefers-color-scheme: dark) {
+    :root:not(.lightWallpaper, .darkWallpaper) body {
+      background-image: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(49, 13, 24, 0.6), transparent 70%);
+    }
+  }
+}
+
+/* High contrast: no ornaments. */
+@media (forced-colors) or (prefers-contrast) {
+  .no-recommended-stories .logo-and-wordmark::after {
+    display: none;
+  }
+
+  :root:not(.lightWallpaper, .darkWallpaper) body {
+    background-image: none;
+  }
+}

@@ -1,0 +1,72 @@
+Category: branding
+Summary: the new tab page loads Remilia's stylesheet after Firefox's
+
+Purpose: the new tab page (about:newtab, about:home) stays Firefox's own,
+with search, shortcuts, widgets and wallpapers optional in its Customize
+panel. Remilia adds a light layer: the app icon as the page logo, a thin
+divider with the bat symbol under it, a faint wine glow at the top in dark
+mode. The rules live in the branding directory
+(chrome://branding/content/newtab.css, with newtab-ornament.svg); this
+patch only links that sheet after activity-stream.css in every page
+variant, including the about:home startup cache template. Nothing is
+loaded from the network.
+Files: browser/extensions/newtab/prerendered/activity-stream.html,
+activity-stream-debug.html, activity-stream-noscripts.html,
+browser/extensions/newtab/data/content/abouthomecache/page.html.template.
+Not changed: remote-renderer-host.html (the remote renderer is off by
+default; whether it may be used at all is a privacy question, Phase 4b).
+Prefs touched: none here. remilia.newtab.ornaments (prefs.cfg, default
+true) turns the divider and the glow off; the logo change stays.
+Upstreamable: no (Remilia identity).
+Reverting: the new tab page shows Firefox's layout with the full mascot
+as its logo; the branding files stay unused.
+
+--- a/browser/extensions/newtab/data/content/abouthomecache/page.html.template
++++ b/browser/extensions/newtab/data/content/abouthomecache/page.html.template
+@@ -34,6 +34,7 @@
+     <link rel="localization" href="toolkit/global/mozMessageBar.ftl" />
+     <link rel="stylesheet" href="chrome://global/skin/design-system/tokens-brand.css">
+     <link rel="stylesheet" href="chrome://newtab/content/css/activity-stream.css" />
++    <link rel="stylesheet" href="chrome://branding/content/newtab.css" />
+   </head>
+   <!-- Cached: {{ CACHE_TIME }} -->
+   <body class="activity-stream">
+--- a/browser/extensions/newtab/prerendered/activity-stream-debug.html
++++ b/browser/extensions/newtab/prerendered/activity-stream-debug.html
+@@ -33,6 +33,10 @@
+       rel="stylesheet"
+       href="chrome://newtab/content/css/activity-stream.css"
+     />
++    <link
++      rel="stylesheet"
++      href="chrome://branding/content/newtab.css"
++    />
+   </head>
+   <body class="activity-stream">
+     <div id="root"></div>
+--- a/browser/extensions/newtab/prerendered/activity-stream-noscripts.html
++++ b/browser/extensions/newtab/prerendered/activity-stream-noscripts.html
+@@ -33,6 +33,10 @@
+       rel="stylesheet"
+       href="chrome://newtab/content/css/activity-stream.css"
+     />
++    <link
++      rel="stylesheet"
++      href="chrome://branding/content/newtab.css"
++    />
+   </head>
+   <body class="activity-stream">
+     <div id="root"></div>
+--- a/browser/extensions/newtab/prerendered/activity-stream.html
++++ b/browser/extensions/newtab/prerendered/activity-stream.html
+@@ -33,6 +33,10 @@
+       rel="stylesheet"
+       href="chrome://newtab/content/css/activity-stream.css"
+     />
++    <link
++      rel="stylesheet"
++      href="chrome://branding/content/newtab.css"
++    />
+   </head>
+   <body class="activity-stream">
+     <div id="root"></div>
