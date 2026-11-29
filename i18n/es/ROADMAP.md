@@ -7,7 +7,7 @@
 > - **Language:** es
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:b6362e1b2e5235966b1260a9d576cc3a0abf88c64a12353d7ff084cabba6b22e
+> - **Source revision:** sha256:0a9936cf81a32f78dcae904fd72975ea8055bca132f4a5ec2d53c61aa4867ba7
 <!-- /i18n:meta -->
 
 # Hoja de ruta y estado
@@ -179,7 +179,8 @@ Autorizada por el mantenedor el 2026-11-27. Sus elementos quedan como mucho en
 - [x] `static-verified` Tema del navegador "Remilia": un tema integrado, como el Claro y el Oscuro de Firefox, predeterminado pero no bloqueado (`extensions.activeThemeID` en el `prefs.cfg` de la categoría branding). Superficies oscuras (ventana `#111014`, barras de pestañas y de herramientas `#17151A`, pestaña seleccionada y barra de direcciones `#1D1A20`, bordes `#302A32`), Deep Wine `#310D18` para el hover y la selección en menús, escarlata solo en elementos activos: un indicador corto bajo la pestaña seleccionada, la carga de la página, el foco del teclado. Colores de tema de Firefox más una hoja de estilo pequeña; fuente del sistema; el modo de alto contraste mantiene los colores propios de Firefox. Los detalles de alas de murciélago y ornamentos quedan para la página de inicio.
 - [x] `static-verified` Página de inicio: se mantiene la página de nueva pestaña de Firefox (búsqueda, accesos directos, widgets y fondos de pantalla, cada uno opcional en su panel "Personalizar"), con una capa de Remilia desde el directorio de marca (`content/newtab.css`, enlazado por el parche 0007): solo el wordmark (sin el logotipo al lado), un divisor fino con el símbolo del murciélago debajo y un brillo vino tenue arriba en modo oscuro. No se carga nada desde la red. Los ornamentos se desactivan con `remilia.newtab.ornaments`.
 - [x] `static-verified` Nombre de LibreWolf fuera del directorio de imagen de marca: cadenas en-US (panel de ajustes, páginas de error), la ventana "Acerca de" (texto que da crédito a LibreWolf y Firefox; enlace al repositorio hasta B1), las traducciones `lw/l10n` de todos los idiomas, el logotipo de about:debugging y `about:remilia` en lugar de `about:librewolf`. Los parches del nombre los genera `scripts/branding_strings.py`. V1 del 2026-11-28: 43 de 43 comprobaciones.
-- [ ] Revisiones: el texto de `about:remilia` (mantenedor) y las formas flexionadas del nombre en estonio, euskera y polaco (hablantes nativos).
+- [x] Revisión del texto de `about:remilia`: aprobado por el mantenedor el 2026-11-29.
+- [ ] Revisión de las formas flexionadas del nombre en estonio, euskera y polaco (hablantes nativos).
 - [x] `static-verified` Cadenas "Firefox" y "Mozilla" revisadas (en-US): casi todas nombran productos y servicios de Mozilla (Firefox Sync, Firefox para Android, el almacén de autoridades de certificación de Mozilla, las políticas de complementos de Mozilla) y se mantienen. La página de error de certificado ya no dice que el navegador está respaldado por Mozilla, en ningún idioma. Los marcadores por defecto y el texto de bienvenida nunca aparecen (política `NoDefaultBookmarks` de LibreWolf; proveedor de onboarding bloqueado en `null`).
 - [x] Pendiente de 3a: `browser/branding/librewolf/pref/firefox-branding.js` está vacío en LibreWolf y sigue vacío en el directorio de imagen de marca de Remilia, así que ahí no queda oculto ningún valor por defecto de pref de marca.
 - [x] Punto de control (V0 + V1) para los elementos marcados arriba: V0 pasa; el V1 del 2026-11-28 pasó 43 de 43 comprobaciones, con las categorías seguridad e imagen de marca cada una sola y juntas, y todos los parches revertidos con fuzz cero. Los elementos restantes repiten el punto de control. Las comprobaciones en tiempo de ejecución esperan a la Fase 5.
