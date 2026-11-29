@@ -1,0 +1,20 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="92" viewBox="0 0 680 92" preserveAspectRatio="none" fill="none">
+  <rect width="680" height="92" fill="#17151A" />
+  <rect x="28" y="5" width="166" height="34" rx="4" fill="#1D1A20" />
+  <rect x="51" y="18" width="121" height="4" rx="2" fill="#EAE5E7" />
+  <rect x="103" y="34" width="16" height="2" fill="#A6192E" />
+  <rect x="221" y="18" width="121" height="4" rx="2" fill="#A69DA3" />
+  <rect y="44" width="680" height="48" fill="#17151A" />
+  <rect y="44" width="680" height="1" fill="#302A32" />
+  <circle cx="24" cy="68" r="6.25" stroke="#A69DA3" stroke-width="1.5" />
+  <circle cx="60" cy="68" r="6.25" stroke="#A69DA3" stroke-width="1.5" />
+  <line x1="663" y1="73.75" x2="649" y2="73.75" stroke="#A69DA3" stroke-width="1.5" />
+  <line x1="663" y1="67.75" x2="649" y2="67.75" stroke="#A69DA3" stroke-width="1.5" />
+  <line x1="663" y1="61.75" x2="649" y2="61.75" stroke="#A69DA3" stroke-width="1.5" />
+  <rect x="114" y="52" width="488" height="32" rx="4" fill="#1D1A20" />
+  <circle cx="130" cy="68" r="6.25" stroke="#EAE5E7" stroke-width="1.5" />
+  <rect x="146" y="66" width="308" height="4" rx="2" fill="#EAE5E7" />
+</svg>

@@ -1,0 +1,75 @@
+{
+  "manifest_version": 2,
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "remilia-theme@remilia"
+    }
+  },
+
+  "name": "Remilia",
+  "description": "A dark theme with Remilia's colors: quiet surfaces, scarlet only where something is active.",
+  "author": "Remilia",
+  "version": "1.0.0",
+  "icons": { "32": "icon.svg" },
+
+  "theme": {
+    "properties": {
+      "color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#17151A",
+      "frame_inactive": "#111014",
+      "tab_background_text": "#A69DA3",
+      "tab_background_separator": "#302A32",
+      "tab_selected": "#1D1A20",
+      "tab_text": "#EAE5E7",
+      "tab_line": "transparent",
+      "tab_loading": "#C83B50",
+
+      "toolbar": "#17151A",
+      "toolbar_text": "#EAE5E7",
+      "toolbar_top_separator": "transparent",
+      "toolbar_bottom_separator": "#302A32",
+      "toolbar_vertical_separator": "#302A32",
+      "bookmark_text": "#A69DA3",
+      "icons": "#A69DA3",
+      "icons_attention": "#C83B50",
+      "button_background_hover": "#310D18",
+      "button_background_active": "rgba(200, 59, 80, 0.24)",
+
+      "toolbar_field": "#1D1A20",
+      "toolbar_field_text": "#EAE5E7",
+      "toolbar_field_border": "transparent",
+      "toolbar_field_focus": "#1D1A20",
+      "toolbar_field_text_focus": "#EAE5E7",
+      "toolbar_field_border_focus": "#716971",
+      "toolbar_field_highlight": "#5A1426",
+      "toolbar_field_highlight_text": "#EAE5E7",
+
+      "popup": "#17151A",
+      "popup_text": "#EAE5E7",
+      "popup_border": "#302A32",
+      "popup_highlight": "#310D18",
+      "popup_highlight_text": "#EAE5E7",
+
+      "sidebar": "#17151A",
+      "sidebar_text": "#EAE5E7",
+      "sidebar_border": "#302A32",
+      "sidebar_highlight": "#310D18",
+      "sidebar_highlight_text": "#EAE5E7",
+
+      "ntp_background": "#111014",
+      "ntp_text": "#EAE5E7",
+
+      "focus_outline": "#C83B50"
+    }
+  },
+
+  "theme_experiment": {
+    "stylesheet": "remilia-theme.css",
+    "colors": {
+      "focus_outline": "--focus-outline-color"
+    }
+  }
+}

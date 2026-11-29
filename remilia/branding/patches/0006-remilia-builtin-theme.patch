@@ -1,0 +1,48 @@
+Category: branding
+Summary: the Remilia theme is registered as a built-in theme
+
+Purpose: Remilia's look is a built-in theme, like Firefox's Light, Dark and
+Alpenglow: quiet dark surfaces, scarlet only on active elements, a short
+indicator under the selected tab. Its files are a category overlay in
+files/browser/themes/addons/remilia/ (manifest.json, remilia-theme.css,
+icon.svg, preview.svg). This patch packages them under
+resource://builtin-themes/remilia/ and lists the theme in
+BuiltInThemeConfig, so it is installed at startup and offered in
+about:addons. It is the default through extensions.activeThemeID in this
+category's prefs.cfg (a default, not a lock: the user can pick another
+theme, and the System, Light and Dark themes stay available).
+Files: browser/themes/addons/jar.mn, browser/themes/BuiltInThemeConfig.sys.mjs.
+Prefs touched: none here (extensions.activeThemeID is set in prefs.cfg).
+Upstreamable: no (Remilia identity).
+Reverting: the theme is no longer packaged; the default theme pref then
+names a theme that does not exist and Firefox falls back to its default
+theme. Remove the prefs.cfg line together with this patch.
+
+--- a/browser/themes/BuiltInThemeConfig.sys.mjs
++++ b/browser/themes/BuiltInThemeConfig.sys.mjs
+@@ -44,4 +44,11 @@
+       path: "resource://builtin-themes/alpenglow/",
+     },
+   ],
++  [
++    "remilia-theme@remilia",
++    {
++      version: "1.0.0",
++      path: "resource://builtin-themes/remilia/",
++    },
++  ],
+ ]);
+--- a/browser/themes/addons/jar.mn
++++ b/browser/themes/addons/jar.mn
+@@ -8,6 +8,11 @@
+   content/builtin-themes/alpenglow                 (alpenglow/*.svg)
+   content/builtin-themes/alpenglow/manifest.json   (alpenglow/manifest.json)
+ 
++  content/builtin-themes/remilia/preview.svg            (remilia/preview.svg)
++  content/builtin-themes/remilia/icon.svg               (remilia/icon.svg)
++  content/builtin-themes/remilia/manifest.json          (remilia/manifest.json)
++  content/builtin-themes/remilia/remilia-theme.css      (remilia/remilia-theme.css)
++
+   content/builtin-themes/dark/preview.svg          (dark/preview.svg)
+   content/builtin-themes/dark/icon.svg             (dark/icon.svg)
+   content/builtin-themes/dark/manifest.json        (dark/manifest.json)
