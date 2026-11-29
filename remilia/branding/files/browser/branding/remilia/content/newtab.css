@@ -20,6 +20,12 @@
 
 .logo-and-wordmark .wordmark {
   margin-inline-start: 0;
+  /* Optical centring. The wordmark's box is centred, but R, E and M are
+   * wide and I, L, I, A narrow, so the centre line falls on the M and the
+   * word looks off-centre. Moving it 2.75% of its width to the left puts
+   * the join between the M and the I on the centre line. A visual shift,
+   * not a logical one: the same in right-to-left locales. */
+  translate: -2.75% 0;
 }
 
 /* When the page is otherwise empty (LibreWolf's default: no shortcuts,
