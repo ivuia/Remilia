@@ -7,7 +7,7 @@
 > - **Language:** pt-BR
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:b032f2800680bffe9461c07694db3359bc8dc617f4eb4de30090569fb82bea4c
+> - **Source revision:** sha256:65085a0f16d442ce355434fb7c4bbd895e0e709f544f3ffb2ab9f9e9d9105812
 <!-- /i18n:meta -->
 
 # Roadmap e status
@@ -175,7 +175,7 @@ Autorizada pelo mantenedor em 2026-11-27. Seus itens ficam no máximo
 - [x] `static-verified` Ícone do aplicativo: um busto simplificado do mascote desenhado pelo mantenedor (`docs/public/brand/ico1.svg`), legível em 16 e 32 px. Ele gera todos os ícones que o Windows mostra: o executável e a barra de tarefas, os blocos do menu Iniciar, os recursos MSIX, os tipos de arquivo e a navegação privada. O mascote completo continua nas ilustrações grandes (logo da janela "Sobre", instalador).
 - [x] Variantes: silhuetas monocromáticas do busto e do chapéu, escuras (`#0b050c`) para fundo claro (`ico2.svg`, `remilia-hat2.svg`) e claras (`#dbd0dd`) para fundo escuro (`ico3.svg`, `remilia-hat3.svg`), em `docs/public/brand/`.
 - [x] `static-verified` Tema do navegador "Remilia": um tema embutido, como o Claro e o Escuro do Firefox, padrão mas não travado (`extensions.activeThemeID` no `prefs.cfg` da categoria branding). Superfícies escuras (janela `#111014`, barras de abas e de ferramentas `#17151A`, aba selecionada e barra de endereço `#1D1A20`, bordas `#302A32`), Deep Wine `#310D18` no hover e na seleção de menus, escarlate só em elementos ativos: um indicador curto sob a aba selecionada, o carregamento da página, o foco do teclado. Cores de tema do Firefox mais uma folha de estilo pequena; fonte do sistema; o modo de alto contraste mantém as cores do próprio Firefox. Os detalhes de asas de morcego e ornamentos ficam para a página inicial.
-- [ ] Página inicial (local, sem conteúdo remoto, todos os elementos opcionais).
+- [x] `static-verified` Página inicial: a nova aba do Firefox continua (pesquisa, atalhos, widgets e papéis de parede, cada um opcional no painel "Personalizar"), com uma camada da Remilia vinda do diretório de branding (`content/newtab.css`, ligado pelo patch 0007): o ícone do aplicativo como logo da página, uma divisória fina com o símbolo do morcego embaixo dela e um brilho vinho discreto no topo no modo escuro. Nada é carregado da rede. Os ornamentos são desligados com `remilia.newtab.ornaments`.
 - [x] `static-verified` Nome do LibreWolf fora do diretório de branding: strings en-US (painel de configurações, páginas de erro), a janela "Sobre" (texto que dá crédito ao LibreWolf e ao Firefox; link para o repositório até B1), as traduções `lw/l10n` de todos os idiomas, o logo do about:debugging e `about:remilia` no lugar de `about:librewolf`. Os patches do nome são gerados por `scripts/branding_strings.py`. V1 de 2026-11-28: 43 de 43 checagens.
 - [ ] Revisões: o texto do `about:remilia` (mantenedor) e as formas flexionadas do nome em estoniano, basco e polonês (falantes nativos).
 - [x] `static-verified` Strings "Firefox" e "Mozilla" revisadas (en-US): quase todas nomeiam produtos e serviços da Mozilla (Firefox Sync, Firefox para Android, a lista de autoridades certificadoras da Mozilla, as regras de extensões da Mozilla) e ficam. A página de erro de certificado não diz mais que o navegador é apoiado pela Mozilla, em nenhum idioma. Os favoritos padrão e o texto de boas-vindas nunca aparecem (política `NoDefaultBookmarks` do LibreWolf; provedor de onboarding travado em `null`).
@@ -203,6 +203,7 @@ Categoria: apenas privacidade.
 - [ ] Prefs de privacidade contendo apenas as divergências documentadas; todo o resto herdado do LibreWolf: proteção contra rastreamento, fingerprinting, telemetria, cookies e armazenamento, DNS over HTTPS, WebRTC.
 - [ ] Resolver D1–D3.
 - [ ] Interface de configurações: explicações claras, expondo os efeitos colaterais e as opções do RFP.
+- [ ] Código da nova aba vindo dos servidores da Mozilla: decidir se o complemento da nova aba pode se atualizar sozinho (`browser.newtabpage.trainhopAddon.*`) e se o renderizador remoto (`browser.newtabpage.activity-stream.remote-renderer.enabled`, desligado por padrão) pode ser usado. Encontrado na Fase 3b; o LibreWolf não define essas prefs.
 - [ ] uBlock Origin: fixar o xpi assinado pela AMO (SHA-256) e incluí-lo em `distribution/extensions/`.
 - [ ] `assets.json` do Remilia (padrão do uBO mais `spa-1`, os acréscimos do LibreWolf, listas brasileiras em avaliação), entregue via `assetsBootstrapLocation`.
 - [ ] Pendente da 3a: os padrões de prefs relevantes para privacidade definidos fora do `librewolf.cfg` não são detectados pelas verificações; revisá-los antes de definir prefs de privacidade e decidir se a ferramenta deve cobri-los.
@@ -273,4 +274,4 @@ uma pessoa escreve os veredictos.
 | Uma build bem-sucedida não é um navegador funcionando; portão de validação antes de qualquer coisa ser chamada de funcional | ARCHITECTURE.md §11; Checklist de validação (este arquivo) | Aceita |
 | Adiar a primeira build completa até que branding, segurança e privacidade estejam integrados; níveis de validação V0–V3 | ARCHITECTURE.md §11; Estratégia de validação (este arquivo) | Aceita |
 | Decisões da Fase 3a: MPL-2.0, regras de montagem do AutoConfig, staging isolado, nomes internos `librewolf.*` mantidos, fixtures, monitor de recursos | `remilia/README.md`; CONTRIBUTING.md (licença); BUILD.md (monitor de recursos) | Aceita |
-| Decisões da Fase 3b: o nome Remilia, overrides do usuário em `.remilia`, o mascote como logo, imagens de branding geradas a partir de um mestre, o busto simplificado como ícone do aplicativo, o tema Remilia como padrão (não travado) | UPSTREAM.md (pontos de contato); SECURITY.md S5 | Aceita |
+| Decisões da Fase 3b: o nome Remilia, overrides do usuário em `.remilia`, o mascote como logo, imagens de branding geradas a partir de um mestre, o busto simplificado como ícone do aplicativo, o tema Remilia como padrão (não travado), a nova aba do Firefox mantida com uma camada da Remilia | UPSTREAM.md (pontos de contato); SECURITY.md S5 | Aceita |
