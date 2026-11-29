@@ -7,7 +7,7 @@
 > - **Language:** ja
 > - **Original language:** English
 > - **Source:** [ROADMAP.md](../../ROADMAP.md)
-> - **Source revision:** sha256:65085a0f16d442ce355434fb7c4bbd895e0e709f544f3ffb2ab9f9e9d9105812
+> - **Source revision:** sha256:b6362e1b2e5235966b1260a9d576cc3a0abf88c64a12353d7ff084cabba6b22e
 <!-- /i18n:meta -->
 
 # ロードマップと進捗状況
@@ -163,7 +163,7 @@
 - [x] `static-verified` アプリのアイコン：メンテナーが描いたマスコットの簡略化した胸像（`docs/public/brand/ico1.svg`）。16 px と 32 px でも判別できる。Windows が表示するすべてのアイコン（実行ファイルとタスクバー、スタートメニューのタイル、MSIX のアセット、ファイルの種類、プライベートブラウジング）をここから生成する。大きなイラスト（「について」ダイアログのロゴ、インストーラー）には完全なマスコットを使い続ける。
 - [x] バリエーション：胸像と帽子のモノクロのシルエット。明るい背景用は暗い色（`#0b050c`、`ico2.svg`、`remilia-hat2.svg`）、暗い背景用は明るい色（`#dbd0dd`、`ico3.svg`、`remilia-hat3.svg`）。`docs/public/brand/` にある。
 - [x] `static-verified` ブラウザテーマ「Remilia」：Firefox のライトやダークと同じ組み込みテーマで、既定だがロックはしない（branding カテゴリーの `prefs.cfg` の `extensions.activeThemeID`）。暗い面（ウィンドウ `#111014`、タブバーとツールバー `#17151A`、選択中のタブとアドレスバー `#1D1A20`、境界線 `#302A32`）、ホバーとメニューの選択には Deep Wine `#310D18`、スカーレットはアクティブな要素だけ（選択中のタブの下の短いインジケーター、ページの読み込み、キーボードフォーカス）。Firefox のテーマカラーと小さなスタイルシート 1 つ。フォントはシステムのもの。ハイコントラストモードでは Firefox 自身の色を使う。コウモリの翼や装飾の要素はスタートページで扱う。
-- [x] `static-verified` スタートページ：Firefox の新しいタブページをそのまま使う（検索、ショートカット、ウィジェット、壁紙は、それぞれ「カスタマイズ」パネルで任意に切り替えられる）。そこにブランディングディレクトリの Remilia のレイヤー（`content/newtab.css`、パッチ 0007 で読み込む）を重ねる：ページのロゴにアプリのアイコン、その下にコウモリの記号を入れた細い区切り線、ダークモードでは上部にかすかなワイン色の光。ネットワークからは何も読み込まない。装飾は `remilia.newtab.ornaments` で無効にできる。
+- [x] `static-verified` スタートページ：Firefox の新しいタブページをそのまま使う（検索、ショートカット、ウィジェット、壁紙は、それぞれ「カスタマイズ」パネルで任意に切り替えられる）。そこにブランディングディレクトリの Remilia のレイヤー（`content/newtab.css`、パッチ 0007 で読み込む）を重ねる：ワードマークだけを表示（横のロゴはなし）、その下にコウモリの記号を入れた細い区切り線、ダークモードでは上部にかすかなワイン色の光。ネットワークからは何も読み込まない。装飾は `remilia.newtab.ornaments` で無効にできる。
 - [x] `static-verified` ブランディングディレクトリ外の LibreWolf という名前：en-US の文字列（設定画面、エラーページ）、「について」ダイアログ（LibreWolf と Firefox をクレジットするテキスト、B1 まではリポジトリへのリンク）、すべてのロケールの `lw/l10n` の翻訳、about:debugging のロゴ、`about:librewolf` に代わる `about:remilia`。名前のパッチは `scripts/branding_strings.py` が生成する。2026-11-28 の V1：43 件中 43 件のチェックに合格。
 - [ ] レビュー：`about:remilia` のテキスト（メンテナー）、エストニア語・バスク語・ポーランド語での名前の語形変化（ネイティブ話者）。
 - [x] `static-verified` "Firefox" と "Mozilla" の文字列を確認（en-US）：ほとんどは Mozilla の製品やサービス（Firefox Sync、Android 版 Firefox、Mozilla の認証局ストア、Mozilla のアドオンポリシー）を指すため、そのまま残す。証明書エラーページは、どの言語でも「ブラウザーが Mozilla に支えられている」とは表示しなくなった。既定のブックマークとオンボーディングの文章は表示されない（LibreWolf の `NoDefaultBookmarks` ポリシー、オンボーディングのプロバイダーは `null` に固定）。
