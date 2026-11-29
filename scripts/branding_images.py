@@ -109,15 +109,40 @@ def resize(im: Image.Image, w: int, h: int) -> Image.Image:
     return im.convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA")
 
 
+def figure_axis(art: Image.Image) -> float:
+    """The figure's vertical axis, as a fraction of the art's width.
+
+    The icon is not symmetric: the hat's bow reaches far to the left, so the
+    middle of its bounding box is not the middle of the figure. The axis is
+    the lowest point of the drawing, the tip of the collar, which lies under
+    the middle of the face. Centring that axis keeps the drawing as it is and
+    only moves it sideways."""
+    alpha = art.getchannel("A")
+    for y in range(art.height - 1, -1, -1):
+        row = [x for x in range(art.width) if alpha.getpixel((x, y)) > 128]
+        if row:
+            return (row[0] + row[-1] + 1) / 2 / art.width
+    sys.exit("figure_axis: the art is empty")
+
+
 def fit(art: Image.Image, w: int, h: int, pad: float = 0.0,
-        align: str = "center") -> Image.Image:
-    """Art scaled to fit w x h minus a padding fraction, on a transparent canvas."""
+        align: str = "center", axis: float | None = None) -> Image.Image:
+    """Art scaled to fit w x h minus a padding fraction, on a transparent canvas.
+
+    With axis (a fraction of the art's width, see figure_axis), that line of
+    the art is put on the canvas's horizontal centre instead of the middle of
+    the art's bounding box; the scale is reduced only if the art would then
+    cross the padding."""
     aw, ah = w * (1 - 2 * pad), h * (1 - 2 * pad)
-    scale = min(aw / art.width, ah / art.height)
+    half = 0.5 if axis is None else max(axis, 1 - axis)
+    scale = min(aw / (2 * half * art.width), ah / art.height)
     sw, sh = max(1, round(art.width * scale)), max(1, round(art.height * scale))
     canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    x = {"center": (w - sw) // 2, "right": w - sw - round(w * pad),
-         "left": round(w * pad)}[align]
+    if axis is not None:
+        x = round(w / 2 - axis * sw)
+    else:
+        x = {"center": (w - sw) // 2, "right": w - sw - round(w * pad),
+             "left": round(w * pad)}[align]
     canvas.alpha_composite(resize(art, sw, sh), (x, (h - sh) // 2))
     return canvas
 
@@ -130,16 +155,17 @@ def on_color(im: Image.Image, color) -> Image.Image:
 
 # ------------------------------------------------------------ derived shapes
 
-def disc(art: Image.Image, size: int) -> Image.Image:
+def disc(art: Image.Image, size: int, axis: float | None = None) -> Image.Image:
     """Private-browsing variant: the mascot on a wine-coloured disc."""
     big = RENDER
     im = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     ImageDraw.Draw(im).ellipse((0, 0, big - 1, big - 1), fill=WINE + (255,))
-    im.alpha_composite(fit(art, big, big, pad=0.14))
+    im.alpha_composite(fit(art, big, big, pad=0.14, axis=axis))
     return resize(im, size, size)
 
 
-def document(art: Image.Image, size: int, band: bool) -> Image.Image:
+def document(art: Image.Image, size: int, band: bool,
+             axis: float | None = None) -> Image.Image:
     """File-type icon: a page with a folded corner and the mascot on it."""
     big = RENDER
     im = Image.new("RGBA", (big, big), (0, 0, 0, 0))
@@ -152,7 +178,7 @@ def document(art: Image.Image, size: int, band: bool) -> Image.Image:
               fill=PAGE_EDGE + (255,))
     if band:  # PDF documents: a scarlet band at the foot of the page
         d.rectangle((l + 14, b - 230, r - 14, b - 14), fill=SCARLET + (255,))
-    art_box = fit(art, r - l - 80, 520)
+    art_box = fit(art, r - l - 80, 520, axis=axis)
     im.alpha_composite(art_box, (l + 40, 300 if not band else 250))
     return resize(im, size, size)
 
@@ -218,7 +244,8 @@ def build(art: Image.Image, mark: Image.Image) -> dict[str, bytes]:
         im.save(buf, "BMP")
         files[name] = buf.getvalue()
 
-    icon = lambda s: fit(mark, s, s, pad=0.02)  # noqa: E731
+    ax = figure_axis(mark)  # the icon is centred on the figure, not its bounding box
+    icon = lambda s: fit(mark, s, s, pad=0.02, axis=ax)  # noqa: E731
     logo = lambda s: fit(art, s, s, pad=0.02)  # noqa: E731
     app_sizes = [16, 20, 24, 32, 40, 48, 64, 256]
 
@@ -226,17 +253,17 @@ def build(art: Image.Image, mark: Image.Image) -> dict[str, bytes]:
         png(f"default{s}.png", icon(s))
     ico("firefox.ico", icon, app_sizes)
     ico("firefox64.ico", icon, app_sizes)
-    ico("pbmode.ico", lambda s: disc(mark, s), [16, 24, 32, 48, 64, 256])
-    ico("document.ico", lambda s: document(mark, s, False), [16, 24, 32, 48, 64, 256])
-    ico("document_pdf.ico", lambda s: document(mark, s, True), [16, 24, 32, 48, 64, 256])
+    ico("pbmode.ico", lambda s: disc(mark, s, ax), [16, 24, 32, 48, 64, 256])
+    ico("document.ico", lambda s: document(mark, s, False, ax), [16, 24, 32, 48, 64, 256])
+    ico("document_pdf.ico", lambda s: document(mark, s, True, ax), [16, 24, 32, 48, 64, 256])
     ico("newtab.ico", lambda s: glyph("newtab", s), [16, 32])
     ico("newwindow.ico", lambda s: glyph("newwindow", s), [16, 32])
 
     # Start-menu tiles; the tile colour is in *.VisualElementsManifest.xml.
-    png("VisualElements_150.png", fit(mark, 150, 150, pad=0.16))
-    png("VisualElements_70.png", fit(mark, 70, 70, pad=0.12))
-    png("PrivateBrowsing_150.png", disc(mark, 270))
-    png("PrivateBrowsing_70.png", disc(mark, 126))
+    png("VisualElements_150.png", fit(mark, 150, 150, pad=0.16, axis=ax))
+    png("VisualElements_70.png", fit(mark, 70, 70, pad=0.12, axis=ax))
+    png("PrivateBrowsing_150.png", disc(mark, 270, ax))
+    png("PrivateBrowsing_70.png", disc(mark, 126, ax))
 
     # chrome://branding/content/
     png("content/about-logo.png", logo(192))
@@ -247,17 +274,17 @@ def build(art: Image.Image, mark: Image.Image) -> dict[str, bytes]:
 
     # MSIX package assets (mach repackage msix).
     a = "msix/Assets/"
-    png(a + "Document44x44.png", document(mark, 44, False))
-    png(a + "LargeTile.scale-200.png", fit(mark, 620, 620, pad=0.16))
-    png(a + "SmallTile.scale-200.png", fit(mark, 142, 142, pad=0.12))
-    png(a + "Square150x150Logo.scale-200.png", fit(mark, 300, 300, pad=0.16))
+    png(a + "Document44x44.png", document(mark, 44, False, ax))
+    png(a + "LargeTile.scale-200.png", fit(mark, 620, 620, pad=0.16, axis=ax))
+    png(a + "SmallTile.scale-200.png", fit(mark, 142, 142, pad=0.12, axis=ax))
+    png(a + "Square150x150Logo.scale-200.png", fit(mark, 300, 300, pad=0.16, axis=ax))
     png(a + "Square44x44Logo.scale-200.png", icon(88))
     for n in ("Square44x44Logo.targetsize-256.png",
               "Square44x44Logo.altform-unplated_targetsize-256.png",
               "Square44x44Logo.altform-lightunplated_targetsize-256.png"):
         png(a + n, icon(256))
     png(a + "StoreLogo.scale-200.png", icon(100))
-    png(a + "Wide310x150Logo.scale-200.png", fit(mark, 620, 300, pad=0.12))
+    png(a + "Wide310x150Logo.scale-200.png", fit(mark, 620, 300, pad=0.12, axis=ax))
 
     # NSIS installer (Phase 8) and stub installer.
     head = fit(art, 150, 57, pad=0.06, align="right")
@@ -275,14 +302,17 @@ def build(art: Image.Image, mark: Image.Image) -> dict[str, bytes]:
     return files
 
 
-def square_svg(svg: str) -> str:
-    """The master with a square viewBox, content centred: same drawing, no raster."""
+def square_svg(svg: str, axis: float | None = None) -> str:
+    """The vector with a square viewBox, content centred: same drawing, no raster.
+
+    With axis (see figure_axis), the figure's axis is the horizontal centre."""
     m = re.search(r'viewBox="([\d.\s-]+)"', svg)
     if not m:
         sys.exit("master SVG has no viewBox")
     x, y, w, h = (float(v) for v in m.group(1).split())
-    side = max(w, h)
-    box = f"{x - (side - w) / 2:g} {y - (side - h) / 2:g} {side:g} {side:g}"
+    cx = x + w * (0.5 if axis is None else axis)
+    side = max(h, 2 * max(cx - x, x + w - cx))
+    box = f"{cx - side / 2:.3f} {y - (side - h) / 2:.3f} {side:.3f} {side:.3f}"
     return svg.replace(m.group(0), f'viewBox="{box}" width="256" height="256"', 1)
 
 
@@ -300,12 +330,14 @@ def main() -> int:
         sys.exit(f"icon vector not found: {ICON}")
     chrome = find_chrome(args.chrome)
     art, mark = render_master(master, chrome), render_master(ICON, chrome)
+    ax = figure_axis(mark)
+    print(f"icon axis: {ax:.4f} of its width (bounding-box centre 0.5000)")
     for rel, blob in sorted(build(art, mark).items()):
         dest = args.out / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(blob)
         print(f"{len(blob):8d}  {rel}")
-    logo = square_svg(ICON.read_text(encoding="utf-8")).encode("utf-8")
+    logo = square_svg(ICON.read_text(encoding="utf-8"), ax).encode("utf-8")
     dest = (FILES if args.out == BRANDING else args.out) / DEVTOOLS_LOGO
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(logo)
