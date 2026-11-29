@@ -5,8 +5,8 @@
 <!-- readme:logo -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/remilia-wordmark-3.svg">
-    <img src="docs/public/brand/remilia-wordmark-2.svg" alt="Remilia" width="520">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/remilia-wordmark3.svg">
+    <img src="docs/public/brand/remilia-wordmark2.svg" alt="Remilia" width="520">
   </picture>
 </p>
 <!-- /readme:logo -->

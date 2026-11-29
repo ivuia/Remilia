@@ -5,7 +5,7 @@
 Two vectors are the sources:
 
   - the app icon, a simplified bust of the mascot drawn by the maintainer:
-        docs/public/brand/remilia-icon.svg
+        docs/public/brand/ico1.svg
     It makes every icon Windows shows (the .exe, taskbar, Start-menu tiles,
     MSIX assets, file types, private browsing) and the about:debugging logo
     (a square copy that replaces LibreWolf's
@@ -51,7 +51,7 @@ REPO = Path(__file__).resolve().parent.parent
 FILES = REPO / "remilia/branding/files"
 BRANDING = FILES / "browser/branding/remilia"
 MASTER = "content/about-logo.svg"
-ICON = REPO / "docs/public/brand/remilia-icon.svg"
+ICON = REPO / "docs/public/brand/ico1.svg"
 # Square copy of the master for about:debugging (replaces LibreWolf's logo).
 DEVTOOLS_LOGO = "devtools/client/themes/images/aboutdebugging-firefox-librewolf.svg"
 RENDER = 1024

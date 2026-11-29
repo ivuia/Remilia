@@ -77,13 +77,17 @@ never rewrites.
 
   | File | Used in |
   |---|---|
-  | `remilia-wordmark-3.svg` (flat scarlet) | Site header; README on GitHub's dark theme |
-  | `remilia-wordmark-2.svg` (scarlet, dark outline) | README on GitHub's light theme |
-  | `remilia-mascot.svg` | Home page |
-  | `remilia-hat.svg` (bat symbol) | Favicon and home page divider |
+  | `remilia-wordmark3.svg` (flat scarlet) | Site header; README on GitHub's dark theme |
+  | `remilia-wordmark2.svg` (scarlet, dark outline) | README on GitHub's light theme |
+  | `remilia-wordmark1.svg` (light outer border) | Not used here; for backgrounds of unknown colour, such as the repository's social preview image |
+  | `remilia-mascot.svg` | Home page; source of the browser's large illustrations (About dialog, installer) |
+  | `remilia-hat1.svg` (bat symbol) | Favicon and home page divider |
+  | `remilia-hat2.svg`, `remilia-hat3.svg` | Monochrome hat: dark (`#0b050c`) for light backgrounds, light (`#dbd0dd`) for dark backgrounds. Not used yet |
+  | `ico1.svg` (simplified bust) | Source of every browser icon (`scripts/branding_images.py`) |
+  | `ico2.svg`, `ico3.svg` | Monochrome bust silhouette: dark (`#0b050c`) for light backgrounds, light (`#dbd0dd`) for dark backgrounds. Not used yet |
 
-  Wordmark 1 (with a light outer border) is meant for backgrounds of unknown
-  colour, such as the repository's social preview image, and is not used here.
+  The file names match the maintainer's source files, so a new export
+  replaces its copy here under the same name.
 - The root `README.md` shows the logo inside `<!-- readme:logo -->` markers.
   `.vitepress/repo-links.ts` removes that block from the Overview page, which
   already has the wordmark in the site header.
